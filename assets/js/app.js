@@ -495,8 +495,32 @@
           }
           break;
 
+        case 'calendar-select-day':
+          if (calendarMod) {
+            const dateVal = param || (actionEl && actionEl.getAttribute('data-date')) || (actionEl && actionEl.closest('[data-date]') ? actionEl.closest('[data-date]').getAttribute('data-date') : null);
+            if (dateVal) calendarMod.selectDay(dateVal);
+          }
+          break;
+
+        case 'calendar-close-side':
+          if (calendarMod) calendarMod.closeSidePanel();
+          break;
+
+        case 'calendar-add-for-date':
+          const prefillDate = param || (calendarMod ? calendarMod.getSelectedDate() : null);
+          openExpenseDrawer(prefillDate);
+          break;
+
+        case 'calendar-retry':
+          if (calendarMod) await renderCalendarView();
+          break;
+
         case 'calendar-day-drilldown':
-          if (param) await openCalendarDayModal(param);
+          if (calendarMod && param) {
+            calendarMod.selectDay(param);
+          } else if (param) {
+            await openCalendarDayModal(param);
+          }
           break;
 
         case 'export-expenses-csv':
@@ -1526,44 +1550,13 @@
 
   // --- 13. CALENDAR VIEW CONTROLLER ---
   async function renderCalendarView() {
-    if (!calendarMod || !utils) return;
+    if (!calendarMod) return;
 
-    const info = calendarMod.getMonthInfo();
-    const label = document.getElementById('calendar-view-month-label');
-    if (label) label.textContent = `${info.monthName} ${info.year}`;
-
-    const grid = document.getElementById('calendar-grid-box');
-    if (!grid) return;
-
-    const daysData = await calendarMod.getDaysData();
-    const dayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-
-    const headersHtml = dayHeaders.map((d) => `<div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-align: center; padding: 0.4rem;">${d}</div>`).join('');
-
-    const daysHtml = daysData.map((d) => {
-      if (!d.isActiveMonth) {
-        return `<div style="min-height: 85px; padding: 0.5rem; background: var(--bg-surface); opacity: 0.35; border-radius: var(--radius-sm); border: 1px solid var(--border-light);"></div>`;
-      }
-
-      return `
-        <div data-action="calendar-day-drilldown" data-param="${d.dateISO}" style="min-height: 85px; padding: 0.5rem; background: var(--bg-card); border-radius: var(--radius-sm); border: 1px solid ${d.isToday ? 'var(--primary-500)' : 'var(--border-light)'}; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; transition: all var(--transition-fast);">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span style="font-size: 0.85rem; font-weight: ${d.isToday ? '800' : '600'}; color: ${d.isToday ? 'var(--primary-500)' : 'var(--text-main)'};">${d.dayNumber}</span>
-            ${d.txCount > 0 ? `<span class="badge badge-neutral" style="font-size: 0.65rem;">${d.txCount}</span>` : ''}
-          </div>
-          ${d.totalFormatted ? `
-            <div class="tabular-nums" style="font-size: 0.78rem; font-weight: 700; color: var(--primary-500); text-align: right;">
-              ${d.totalFormatted}
-            </div>
-          ` : ''}
-        </div>
-      `;
-    }).join('');
-
-    grid.innerHTML = `
-      <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; margin-bottom: 0.5rem;">${headersHtml}</div>
-      <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem;">${daysHtml}</div>
-    `;
+    if (typeof calendarMod.renderCalendar === 'function') {
+      await calendarMod.renderCalendar();
+    } else if (typeof calendarMod.render === 'function') {
+      await calendarMod.render();
+    }
   }
 
   // --- 14. HISTORY AUDIT TRAIL ---

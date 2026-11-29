@@ -13,6 +13,7 @@ const tests = [
   'dom-verification.test.js',
   'store-events.test.js',
   'csv-import.test.js',
+  'calendar-grid.test.js',
   'full-flow.test.js'
 ];
 

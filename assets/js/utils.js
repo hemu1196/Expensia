@@ -173,8 +173,16 @@
     const monthName = getMonthName(m);
     const monthShort = getMonthName(m, true);
 
+    const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const WEEKDAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const dayOfWeek = new Date(y, m, d).getDay();
+    const weekdayName = WEEKDAYS[dayOfWeek] || '';
+    const weekdayShort = WEEKDAYS_SHORT[dayOfWeek] || '';
+
     return format
       .replace('YYYY', y)
+      .replace('dddd', weekdayName)
+      .replace('ddd', weekdayShort)
       .replace('DD', dayPad)
       .replace('MMMM', monthName)
       .replace('MMM', monthShort)
