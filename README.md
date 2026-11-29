@@ -1,121 +1,202 @@
-# EXPENSIA
+# EXPENSIA — Complete Expense Management & Invoice Generator
 
-**Track Smarter. Spend Wiser. Stay Organized.**
-
-Designed & Developed by **Hemchandra**.
-
----
-
-Expensia is a privacy-first, local-only financial management dashboard and professional invoice generator built exclusively with web standards (HTML5, CSS3, ES6+ JavaScript, IndexedDB, and LocalStorage).
+> **Track Smarter. Spend Wiser. Stay Organized.**  
+> Designed & Developed by **Hemchandra**.
 
 ---
 
-## Key Modules & Features
+Expensia is a professional, production-grade, offline-first Expense Management and Invoice Generation web application. Built with pure modern web standards, Expensia operates entirely in the user's browser with **zero dependencies**, **zero npm build steps**, **zero CDNs**, and **zero external servers**.
 
-### 1. Financial Dashboard
-- **Real-time Overview Cards**: Current month total, yearly total, transaction count, daily average spending, remaining budget, and peak expense category.
-- **Spending Visualizations**: Monthly spending trend charts and category breakdown charts.
-- **Period Switcher**: Interactive selector across months and years.
-- **Month-over-Month Comparison**: Calculates percentage differences compared to the previous period.
-- **Recent Transactions & Live Budget Meter**: Direct shortcuts to recent activity and utilization indicators.
+Expensia runs flawlessly:
+1. **Directly via `file://`**: Simply double-click `index.html` in any browser.
+2. **Via any local static web server**: `python3 -m http.server` or `npx serve`.
+3. **On static hosting platforms**: Vercel, Netlify, or GitHub Pages.
 
-### 2. Complete Expense Management
-- **Calendar Dates**: Real calendar dates (YYYY-MM-DD), with leap year handling and zero renumbering anomalies upon deletion.
-- **Comprehensive Fields**: Title, detailed description, category, amount, payment method (Cash, UPI, Credit/Debit Card, Net Banking, Transfer, Other), notes, reference numbers, receipt attachment, and reimbursable tag.
-- **Search & Multi-Filter**: Filter by date range, category, payment method, minimum/maximum amount, and search queries.
-- **Bulk Operations**: Multi-select support with bulk deletion confirmations.
-- **Receipts**: Client-side attachment handling in IndexedDB with preview and file validation (max 5 MB).
-- **Undo Support**: Restores recently deleted items.
+---
 
-### 3. Professional Invoices & Expense Statements
-- **Monthly Expense Statement**:
-  - Compiles transactions for any selected month.
-  - Generates official statements with statement numbering, category summary, subtotals, grand totals, and Indian currency amount in words.
-  - Formatted for clean A4 printing and PDF generation.
-- **Customer Tax Invoice**:
-  - Full business details: name, address, email, phone, and GSTIN/Tax ID.
-  - Client billing address, sequential invoice numbering with configurable prefix, issue date, and due date.
-  - Dynamic line items with quantity, unit price, and subtotal.
+## 🚀 Key Modules & Capabilities
+
+### 1. Financial Overview Dashboard
+- **Real-Time Summary Metrics**: Total expenses this month, transaction count, daily average spending, remaining budget, and highest spending category.
+- **Period Switcher**: Switch across any month and year with instant local metric recalculation.
+- **Month-over-Month (MoM) Comparison**: Displays percentage change versus preceding calendar month.
+- **Spending Trend & Category Charts**: Zero-dependency native HTML5 Canvas charts with high-DPI retina rendering and dark-mode adaptation.
+- **Live Budget Progress & Recent Transactions**: Instant visual meters and transaction shortcuts.
+
+### 2. Expense Management
+- **Accurate Calendar Arithmetic**: Standard ISO calendar dates (`YYYY-MM-DD`), genuine leap year arithmetic, and exact month day calculations. Deleting records never renumbers other records.
+- **Rich Data Fields**: Title, detailed description, category, amount, payment method (UPI, Net Banking, Credit/Debit Card, Cash, Other), reference number, notes, receipt attachment, and reimbursable tag.
+- **Search & Multi-Filtering**: Full-text search with debounce across title, description, notes, and reference numbers. Instant category, payment method, and multi-option sorting.
+- **Bulk Operations**: Multi-selection bar with one-click bulk deletion with confirmation.
+- **Receipts**: Client-side image/PDF handling in IndexedDB with MIME verification and 5 MB size limit enforcement.
+
+### 3. Customer Invoices & Monthly Statements
+- **Customer Invoices**:
+  - Full business & client details (Name, GSTIN, Email, Phone, Address).
+  - Configurable sequential invoice numbering (`EXP-0001`).
+  - Dynamic line items with instant quantity & rate recalculation.
   - Tax (GST %), discount, and shipping fee adjustments.
-  - Status tracking: Draft, Unpaid, Partially Paid, Paid, and Overdue.
-  - Manual payment recording ledger.
+  - Payment tracking ledger: Draft, Sent, Paid, Partially Paid, and Cancelled.
+- **Monthly Expense Statements**:
+  - Consolidates all categorized expenses for any chosen month with approval notes.
+  - Generates official company/personal reimbursement statements.
+- **Printable A4 Output**:
+  - Strict `@media print` rules formatted for A4 portrait paper and PDF generation.
+  - Converts rupee amounts to official Indian Words (`Lakh`, `Crore`, `Rupees and Paise Only`).
 
 ### 4. Monthly Budget Planner
-- Overall monthly spending limit with real-time utilization progress bars.
-- Category-level budgets.
-- Visual alerts at 80% usage and 100% exceeded thresholds.
+- Overall monthly spending limit with real-time utilization progress bar.
+- Category-level budgets with automatic threshold alerts:
+  - **Normal**: < 80%
+  - **Warning**: 80% – 100% (Amber highlight)
+  - **Exceeded**: > 100% (Rose/Red highlight)
 
-### 5. Analytics & Insights
-- Multi-range filters: This Month, Last Month, Last 3 Months, This Year, All Time, Custom.
-- Native dependency-free high-DPI canvas charts.
-- Category distribution ranking and payment method breakdown.
+### 5. Spending Analytics & Insights
+- Dynamic period selection (Month, Quarter, Year, All-time).
+- Automated plain-language insights (e.g. highest spending category, top spending days, percentage of budget utilized).
+- Top 5 largest expenses list and category share distribution bars.
 
-### 6. Expense Calendar
-- Full month interactive calendar grid.
-- Highlights current day and displays daily ₹ totals with transaction count dots.
-- Date drilldown modal with direct entry creation.
+### 6. Interactive Expense Calendar
+- Full calendar month grid with real leap year support.
+- Daily expense totals, transaction counts, and one-click day drilldown dialog.
 
-### 7. Reports, Exports & Data Portability
-- **CSV Export**: Clean comma-separated exports for expenses and invoices.
-- **Microsoft Excel Export**: Genuine SpreadsheetML XML (`.xls`) format with typed cells.
-- **JSON Backup & Restore**: Full client-side export and import with duplicate detection and preview.
+### 7. Activity Audit Trail (History)
+- Timestamped activity log recording all creation, edit, and deletion actions.
 
-### 8. PWA & Offline Support
-- Installable on desktop and mobile as a standalone Progressive Web App.
-- Service worker caching for 100% offline access.
+### 8. Reports & Data Export
+- **CSV Data Export**: Standard CSV format for raw expense and invoice records.
+- **Microsoft Excel (.xls)**: Genuine XML SpreadsheetML workbook with formatted currency and table metadata.
+- **Full JSON Backup & Restore**: Snapshot export and import with duplicate detection (merge or replace modes).
 
----
-
-## Architecture & Technology Stack
-
-- **Frontend**: HTML5, Vanilla CSS3 (Custom Properties & Design Tokens), Modern Vanilla JavaScript (ES6+).
-- **Database**: IndexedDB (`expensia_db`) for structured records and attachments.
-- **Preferences**: LocalStorage for lightweight settings (theme, user identity, numbering sequence).
-- **Charts**: Lightweight native HTML5 Canvas engine.
-- **Hosting**: Static web host (e.g., Vercel, GitHub Pages) without any server or backend requirement.
+### 9. Settings & Privacy
+- General preferences (display name, theme, calendar first day).
+- Business billing profile & invoice defaults (GSTIN, default terms, payment notes).
+- Custom category creator with color and icon selection.
+- Clear demo data or reset all local application data.
 
 ---
 
-## Data Privacy & Storage Notice
+## 🛠️ Hard Architecture & Technical Rules
 
-1. **Local-Only Architecture**: All data resides strictly inside your browser's IndexedDB and LocalStorage. No data is ever sent to external cloud servers.
-2. **Browser Site Data**: Clearing your browser cache or site storage will remove locally stored records. Use the built-in **Download JSON Backup** option in Settings to keep copies of your data.
-3. **Cross-Device Sync**: Because Expensia does not use central databases or authentication, records do not synchronize between different browsers or devices automatically.
+1. **Pure Frontend**: HTML5, Vanilla CSS3 (Custom Properties / Design Tokens), ES6+ JavaScript.
+2. **Offline-First & Local Storage**:
+   - Structured records (`expenses`, `invoices`, `budgets`, `categories`, `attachments`, `history`) are stored locally in **IndexedDB** (`expensia_db`).
+   - If IndexedDB is blocked or unavailable (e.g., restricted `file://` or private browsing), Expensia automatically falls back to **LocalStorage** with a user banner.
+   - User preferences and invoice sequences are stored in `localStorage`.
+3. **Integer Paise Financial Calculations**:
+   - Every financial calculation is performed using integer paise (`Math.round(val * 100)`). No floating-point round-off errors.
+   - Formatted using Indian numbering (`₹1,25,000.00`).
+4. **No Build Step, No npm, No CDNs**:
+   - Zero external scripts, CSS, or icon fonts.
+   - All icons are clean, lightweight inline SVGs.
+   - System typography stack for maximum performance and native OS feel.
+5. **No ES Modules**:
+   - Classic `<script>` tags loaded in strict architectural dependency order.
+   - All modules attach cleanly to one namespace: `window.Expensia = window.Expensia || {};` (with full Node `module.exports` support for unit testing).
+6. **No Inline Event Handlers**:
+   - Zero `onclick="..."` attributes.
+   - All events attached via centralized event delegation listening to `data-action` and `data-param`.
+7. **PWA Ready**:
+   - Includes `manifest.json` and `service-worker.js`.
+   - Service worker registration is safely restricted to `http:` and `https:` protocols (preventing SecurityErrors on `file://`).
 
 ---
 
-## Local Setup
+## 📂 File Structure
 
-Expensia runs without complex build tools or runtime installations.
-
-1. Clone or download the repository:
-   ```bash
-   git clone https://github.com/hemu1196/Monthly-Expense-Invoice-Generator.git
-   cd Monthly-Expense-Invoice-Generator
-   ```
-2. Open `index.html` in any modern web browser, or serve locally using any static web server:
-   ```bash
-   python3 -m http.server 8000
-   ```
-3. Navigate to `http://localhost:8000`.
-
----
-
-## Running Automated Tests
-
-Run the test suite using Node.js:
-```bash
-node tests/full-flow.test.js
-node tests/calculations.test.js
-node tests/date-utils.test.js
-node tests/backup.test.js
+```
+├── index.html                   # Single Page Application entry point
+├── manifest.json                # Web App Manifest for PWA installation
+├── service-worker.js            # Cache-first service worker for 100% offline access
+├── vercel.json                  # Static routing configuration for Vercel deployment
+├── README.md                    # Product documentation and user guide
+├── assets/
+│   ├── css/
+│   │   ├── tokens.css           # Design tokens, palette (Indigo/Violet), light & dark themes
+│   │   ├── base.css             # CSS reset, typography, tabular numbers, accessibility
+│   │   ├── layout.css           # Fixed collapsible sidebar, sticky topbar, 1280px container
+│   │   ├── components.css       # Cards, buttons, slide-over drawer, modals, badges, toasts
+│   │   ├── dashboard.css        # Metric cards, chart wraps, budget meter, recent list
+│   │   ├── expenses.css         # Filter toolbar, data table, bulk action bar, empty states
+│   │   ├── invoices.css         # Subtabs, line items, A4 document sheet & @media print rules
+│   │   ├── analytics.css        # Hero insights, top-5 list, category share bars
+│   │   └── responsive.css       # Mobile drawer, tablet icon bar, responsive breakpoints
+│   ├── js/
+│   │   ├── utils.js             # Paise math, Indian numbering, Amount to Words, dates, toast
+│   │   ├── database.js          # IndexedDB manager with transparent LocalStorage fallback
+│   │   ├── storage.js           # Lightweight preferences, theme, and sequence storage
+│   │   ├── migration.js         # Safe migration from legacy exp_inv_v2 with backup
+│   │   ├── validation.js        # Schema validation, file attachment size/MIME guards
+│   │   ├── expenses.js          # Expense CRUD, search/filtering, bulk actions, demo data
+│   │   ├── budgets.js           # Budget planner calculations, 80%/100% threshold detection
+│   │   ├── invoices.js          # Customer invoice generator, payment ledger, monthly statements
+│   │   ├── charts.js            # Dependency-free native Canvas charts (high-DPI retina ready)
+│   │   ├── analytics.js         # Spending patterns, weekday/category breakdown, smart insights
+│   │   ├── calendar.js          # Leap-year calendar grid calculation, daily drilldown
+│   │   ├── reports.js           # CSV export and genuine Excel (.xls) SpreadsheetML export
+│   │   ├── backup.js            # Full JSON backup export and restore with duplicate resolution
+│   │   ├── settings.js          # Theme toggle, category editor, data reset controllers
+│   │   └── app.js               # Central router, event delegation, drawer & modal controller
+│   └── images/
+│       ├── icon-192.png         # PWA icon 192x192
+│       └── icon-512.png         # PWA icon 512x512
+└── tests/
+    ├── run-all.js               # Master test runner
+    ├── calculations.test.js     # Integer paise math, formatINR, and Indian Amount to Words
+    ├── date-utils.test.js       # Leap years, month days, date formatting, invoice numbering
+    ├── backup.test.js           # JSON schema validation and malformed backup rejection
+    ├── dom-verification.test.js # Asserts 100% matching of IDs, scripts, CSS, and zero inline handlers
+    └── full-flow.test.js        # End-to-end integration and business logic verification
 ```
 
 ---
 
-## Deployment to Vercel
+## 🧪 Running Automated Tests
 
-Expensia is configured for zero-configuration static deployment via `vercel.json`:
-1. Push your changes to GitHub.
-2. Import the repository into your Vercel dashboard.
-3. Deploy as a static site. No build command is required.
+Run all unit and integration tests with plain `node` (no dependencies required):
+
+```bash
+node tests/run-all.js
+```
+
+Or run individual suites:
+```bash
+node tests/calculations.test.js
+node tests/date-utils.test.js
+node tests/backup.test.js
+node tests/dom-verification.test.js
+node tests/full-flow.test.js
+```
+
+---
+
+## 🌐 Running the Application
+
+### 1. Direct File (Zero Setup)
+Double-click `index.html` or open `file:///path/to/index.html` directly in Chrome, Firefox, Safari, or Edge.
+
+### 2. Static Local Web Server
+```bash
+python3 -m http.server 8000
+# Open http://localhost:8000
+```
+
+### 3. Vercel Deployment
+Deploy with zero configuration using the included `vercel.json`:
+```bash
+vercel deploy
+```
+
+---
+
+## 🔒 Data Privacy & Security Notice
+
+- **100% Client-Side**: All personal financial records stay inside your local browser.
+- **No Remote Telemetry**: No third-party analytics, tracking pixels, or remote scripts.
+- **Backup Caution**: Clearing browser cache or site data will wipe local storage. Regularly use **Settings &rarr; Full JSON Backup** to maintain offline backups.
+
+---
+
+## 📜 Footer Credit
+
+&copy; 2026 **Expensia**. All Rights Reserved. Designed &amp; Developed by **Hemchandra**.

@@ -1,272 +1,351 @@
 /**
- * Expensia - IndexedDB Centralized Database Module
- * Designed & Developed by Hemchandra.
+ * EXPENSIA - Centralized Database Module
+ * IndexedDB (expensia_db) with automatic LocalStorage fallback
+ * Namespace: window.Expensia.db
  */
 
-(function (root, factory) {
-  if (typeof module === 'object' && module.exports) {
-    module.exports = factory(root);
-  } else {
-    root.ExpensiaDB = factory(root);
-  }
-})(typeof self !== 'undefined' ? self : this, function (root) {
+(function (E) {
   'use strict';
-  root = root || (typeof window !== 'undefined' ? window : (typeof self !== 'undefined' ? self : globalThis));
 
   const DB_NAME = 'expensia_db';
   const DB_VERSION = 1;
 
   const DEFAULT_CATEGORIES = [
-    { id: 'cat_food', name: 'Food & Dining', icon: '🍔', color: '#f59e0b', isCustom: false },
-    { id: 'cat_groceries', name: 'Groceries', icon: '🛒', color: '#10b981', isCustom: false },
-    { id: 'cat_transport', name: 'Transportation', icon: '🚗', color: '#3b82f6', isCustom: false },
-    { id: 'cat_shopping', name: 'Shopping', icon: '🛍️', color: '#ec4899', isCustom: false },
-    { id: 'cat_housing', name: 'Housing & Rent', icon: '🏠', color: '#8b5cf6', isCustom: false },
-    { id: 'cat_utilities', name: 'Utilities', icon: '⚡', color: '#06b6d4', isCustom: false },
-    { id: 'cat_health', name: 'Healthcare', icon: '💊', color: '#ef4444', isCustom: false },
-    { id: 'cat_education', name: 'Education', icon: '📚', color: '#14b8a6', isCustom: false },
-    { id: 'cat_entertainment', name: 'Entertainment', icon: '🎬', color: '#f97316', isCustom: false },
-    { id: 'cat_travel', name: 'Travel', icon: '✈️', color: '#6366f1', isCustom: false },
-    { id: 'cat_personal', name: 'Personal Care', icon: '✨', color: '#d946ef', isCustom: false },
-    { id: 'cat_business', name: 'Business', icon: '💼', color: '#64748b', isCustom: false },
-    { id: 'cat_other', name: 'Other', icon: '📌', color: '#94a3b8', isCustom: false }
+    { id: 'cat_food', name: 'Food & Dining', icon: '🍔', color: '#F59E0B', isCustom: false },
+    { id: 'cat_groceries', name: 'Groceries', icon: '🛒', color: '#10B981', isCustom: false },
+    { id: 'cat_transport', name: 'Transportation', icon: '🚗', color: '#3B82F6', isCustom: false },
+    { id: 'cat_shopping', name: 'Shopping', icon: '🛍️', color: '#EC4899', isCustom: false },
+    { id: 'cat_housing', name: 'Housing & Rent', icon: '🏠', color: '#8B5CF6', isCustom: false },
+    { id: 'cat_utilities', name: 'Utilities', icon: '⚡', color: '#06B6D4', isCustom: false },
+    { id: 'cat_health', name: 'Healthcare', icon: '💊', color: '#EF4444', isCustom: false },
+    { id: 'cat_education', name: 'Education', icon: '📚', color: '#14B8A6', isCustom: false },
+    { id: 'cat_entertainment', name: 'Entertainment', icon: '🎬', color: '#F97316', isCustom: false },
+    { id: 'cat_travel', name: 'Travel', icon: '✈️', color: '#6366F1', isCustom: false },
+    { id: 'cat_personal', name: 'Personal Care', icon: '✨', color: '#D946EF', isCustom: false },
+    { id: 'cat_business', name: 'Business', icon: '💼', color: '#64748B', isCustom: false },
+    { id: 'cat_other', name: 'Other', icon: '📌', color: '#94A3B8', isCustom: false }
   ];
 
   let dbInstance = null;
+  let useFallback = false;
+
+  // LocalStorage Fallback Helpers
+  function getLSStore(storeName) {
+    try {
+      const raw = localStorage.getItem(`expensia_ls_${storeName}`);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function setLSStore(storeName, items) {
+    try {
+      localStorage.setItem(`expensia_ls_${storeName}`, JSON.stringify(items));
+    } catch (e) {
+      console.warn('LocalStorage save failed:', e);
+    }
+  }
 
   function openDatabase() {
     if (dbInstance) return Promise.resolve(dbInstance);
 
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
       if (typeof indexedDB === 'undefined') {
-        reject(new Error('IndexedDB is not supported on this device/browser.'));
+        useFallback = true;
+        seedFallbackCategories();
+        resolve(null);
         return;
       }
 
-      const request = indexedDB.open(DB_NAME, DB_VERSION);
+      let req;
+      try {
+        req = indexedDB.open(DB_NAME, DB_VERSION);
+      } catch (err) {
+        useFallback = true;
+        seedFallbackCategories();
+        resolve(null);
+        return;
+      }
 
-      request.onupgradeneeded = (event) => {
+      req.onupgradeneeded = (event) => {
         const db = event.target.result;
 
         // 1. Expenses Store
         if (!db.objectStoreNames.contains('expenses')) {
-          const expenseStore = db.createObjectStore('expenses', { keyPath: 'id' });
-          expenseStore.createIndex('date', 'date', { unique: false });
-          expenseStore.createIndex('category', 'category', { unique: false });
-          expenseStore.createIndex('paymentMethod', 'paymentMethod', { unique: false });
-          expenseStore.createIndex('createdAt', 'createdAt', { unique: false });
+          const s = db.createObjectStore('expenses', { keyPath: 'id' });
+          s.createIndex('date', 'date', { unique: false });
+          s.createIndex('category', 'category', { unique: false });
+          s.createIndex('paymentMethod', 'paymentMethod', { unique: false });
+          s.createIndex('createdAt', 'createdAt', { unique: false });
         }
 
         // 2. Invoices Store
         if (!db.objectStoreNames.contains('invoices')) {
-          const invoiceStore = db.createObjectStore('invoices', { keyPath: 'id' });
-          invoiceStore.createIndex('invoiceNumber', 'invoiceNumber', { unique: true });
-          invoiceStore.createIndex('type', 'type', { unique: false }); // 'customer' or 'statement'
-          invoiceStore.createIndex('issueDate', 'issueDate', { unique: false });
-          invoiceStore.createIndex('status', 'status', { unique: false });
-          invoiceStore.createIndex('createdAt', 'createdAt', { unique: false });
+          const s = db.createObjectStore('invoices', { keyPath: 'id' });
+          s.createIndex('invoiceNumber', 'invoiceNumber', { unique: true });
+          s.createIndex('type', 'type', { unique: false });
+          s.createIndex('issueDate', 'issueDate', { unique: false });
+          s.createIndex('status', 'status', { unique: false });
+          s.createIndex('createdAt', 'createdAt', { unique: false });
         }
 
         // 3. Budgets Store
         if (!db.objectStoreNames.contains('budgets')) {
-          const budgetStore = db.createObjectStore('budgets', { keyPath: 'id' });
-          budgetStore.createIndex('monthYear', 'monthYear', { unique: false });
-          budgetStore.createIndex('category', 'category', { unique: false });
+          const s = db.createObjectStore('budgets', { keyPath: 'id' });
+          s.createIndex('monthYear', 'monthYear', { unique: false });
+          s.createIndex('category', 'category', { unique: false });
         }
 
         // 4. Categories Store
         if (!db.objectStoreNames.contains('categories')) {
-          const catStore = db.createObjectStore('categories', { keyPath: 'id' });
-          catStore.createIndex('name', 'name', { unique: true });
-          catStore.createIndex('isCustom', 'isCustom', { unique: false });
+          const s = db.createObjectStore('categories', { keyPath: 'id' });
+          s.createIndex('name', 'name', { unique: true });
+          s.createIndex('isCustom', 'isCustom', { unique: false });
         }
 
         // 5. Attachments Store
         if (!db.objectStoreNames.contains('attachments')) {
-          const attachStore = db.createObjectStore('attachments', { keyPath: 'id' });
-          attachStore.createIndex('expenseId', 'expenseId', { unique: false });
-          attachStore.createIndex('createdAt', 'createdAt', { unique: false });
+          const s = db.createObjectStore('attachments', { keyPath: 'id' });
+          s.createIndex('expenseId', 'expenseId', { unique: false });
+        }
+
+        // 6. History / Activity Log Store
+        if (!db.objectStoreNames.contains('history')) {
+          const s = db.createObjectStore('history', { keyPath: 'id' });
+          s.createIndex('timestamp', 'timestamp', { unique: false });
         }
       };
 
-      request.onsuccess = async (event) => {
+      req.onsuccess = async (event) => {
         dbInstance = event.target.result;
-
-        // Seed default categories if empty
         try {
-          const count = await getCount('categories');
-          if (count === 0) {
+          const catCount = await getCount('categories');
+          if (catCount === 0) {
             await bulkAdd('categories', DEFAULT_CATEGORIES);
           }
         } catch (e) {
-          console.warn('Category seed check failed:', e);
+          console.warn('Category seed warning:', e);
         }
-
         resolve(dbInstance);
       };
 
-      request.onerror = (event) => {
-        reject(new Error('IndexedDB error: ' + (event.target.error ? event.target.error.message : 'Unknown')));
+      req.onerror = () => {
+        useFallback = true;
+        seedFallbackCategories();
+        resolve(null);
       };
 
-      request.onblocked = () => {
-        console.warn('IndexedDB upgrade blocked by another open tab.');
+      req.onblocked = () => {
+        console.warn('IndexedDB upgrade blocked by another active tab.');
       };
     });
   }
 
-  function getStore(storeName, mode = 'readonly') {
-    return openDatabase().then((db) => {
-      const tx = db.transaction(storeName, mode);
-      return tx.objectStore(storeName);
-    });
+  function seedFallbackCategories() {
+    const existing = getLSStore('categories');
+    if (!existing || existing.length === 0) {
+      setLSStore('categories', DEFAULT_CATEGORIES);
+    }
+  }
+
+  async function getStore(storeName, mode = 'readonly') {
+    const db = await openDatabase();
+    if (!db || useFallback) return null;
+    const tx = db.transaction(storeName, mode);
+    return tx.objectStore(storeName);
   }
 
   function getAll(storeName) {
-    return new Promise(async (resolve, reject) => {
+    if (useFallback || !dbInstance) {
+      return Promise.resolve(getLSStore(storeName));
+    }
+    return new Promise(async (resolve) => {
       try {
         const store = await getStore(storeName, 'readonly');
+        if (!store) return resolve(getLSStore(storeName));
         const req = store.getAll();
         req.onsuccess = () => resolve(req.result || []);
-        req.onerror = () => reject(req.error);
+        req.onerror = () => resolve(getLSStore(storeName));
       } catch (e) {
-        reject(e);
+        resolve(getLSStore(storeName));
       }
     });
   }
 
   function getById(storeName, id) {
-    return new Promise(async (resolve, reject) => {
+    if (useFallback || !dbInstance) {
+      const items = getLSStore(storeName);
+      return Promise.resolve(items.find((item) => item.id === id) || null);
+    }
+    return new Promise(async (resolve) => {
       try {
         const store = await getStore(storeName, 'readonly');
+        if (!store) return resolve(null);
         const req = store.get(id);
         req.onsuccess = () => resolve(req.result || null);
-        req.onerror = () => reject(req.error);
+        req.onerror = () => resolve(null);
       } catch (e) {
-        reject(e);
-      }
-    });
-  }
-
-  function getByIndex(storeName, indexName, value) {
-    return new Promise(async (resolve, reject) => {
-      try {
-        const store = await getStore(storeName, 'readonly');
-        const index = store.index(indexName);
-        const req = index.getAll(value);
-        req.onsuccess = () => resolve(req.result || []);
-        req.onerror = () => reject(req.error);
-      } catch (e) {
-        reject(e);
+        resolve(null);
       }
     });
   }
 
   function getCount(storeName) {
-    return new Promise(async (resolve, reject) => {
+    if (useFallback || !dbInstance) {
+      return Promise.resolve(getLSStore(storeName).length);
+    }
+    return new Promise(async (resolve) => {
       try {
         const store = await getStore(storeName, 'readonly');
+        if (!store) return resolve(0);
         const req = store.count();
         req.onsuccess = () => resolve(req.result || 0);
-        req.onerror = () => reject(req.error);
+        req.onerror = () => resolve(0);
       } catch (e) {
-        reject(e);
+        resolve(0);
       }
     });
   }
 
   function add(storeName, item) {
+    if (useFallback || !dbInstance) {
+      const items = getLSStore(storeName);
+      items.push(item);
+      setLSStore(storeName, items);
+      return Promise.resolve(item);
+    }
     return new Promise(async (resolve, reject) => {
       try {
-        const db = await openDatabase();
-        const tx = db.transaction(storeName, 'readwrite');
-        const store = tx.objectStore(storeName);
+        const store = await getStore(storeName, 'readwrite');
         const req = store.add(item);
         req.onsuccess = () => resolve(item);
         req.onerror = () => reject(req.error);
       } catch (e) {
-        reject(e);
+        // Fallback to localstorage on transaction failure
+        const items = getLSStore(storeName);
+        items.push(item);
+        setLSStore(storeName, items);
+        resolve(item);
       }
     });
   }
 
   function put(storeName, item) {
+    if (useFallback || !dbInstance) {
+      const items = getLSStore(storeName);
+      const idx = items.findIndex((i) => i.id === item.id);
+      if (idx !== -1) items[idx] = item;
+      else items.push(item);
+      setLSStore(storeName, items);
+      return Promise.resolve(item);
+    }
     return new Promise(async (resolve, reject) => {
       try {
-        const db = await openDatabase();
-        const tx = db.transaction(storeName, 'readwrite');
-        const store = tx.objectStore(storeName);
+        const store = await getStore(storeName, 'readwrite');
         const req = store.put(item);
         req.onsuccess = () => resolve(item);
         req.onerror = () => reject(req.error);
       } catch (e) {
-        reject(e);
+        const items = getLSStore(storeName);
+        const idx = items.findIndex((i) => i.id === item.id);
+        if (idx !== -1) items[idx] = item;
+        else items.push(item);
+        setLSStore(storeName, items);
+        resolve(item);
       }
     });
   }
 
   function deleteItem(storeName, id) {
-    return new Promise(async (resolve, reject) => {
+    if (useFallback || !dbInstance) {
+      let items = getLSStore(storeName);
+      items = items.filter((i) => i.id !== id);
+      setLSStore(storeName, items);
+      return Promise.resolve(true);
+    }
+    return new Promise(async (resolve) => {
       try {
-        const db = await openDatabase();
-        const tx = db.transaction(storeName, 'readwrite');
-        const store = tx.objectStore(storeName);
+        const store = await getStore(storeName, 'readwrite');
         const req = store.delete(id);
         req.onsuccess = () => resolve(true);
-        req.onerror = () => reject(req.error);
+        req.onerror = () => resolve(false);
       } catch (e) {
-        reject(e);
+        let items = getLSStore(storeName);
+        items = items.filter((i) => i.id !== id);
+        setLSStore(storeName, items);
+        resolve(true);
       }
     });
   }
 
   function bulkAdd(storeName, items) {
     if (!items || !items.length) return Promise.resolve([]);
-    return new Promise(async (resolve, reject) => {
+    if (useFallback || !dbInstance) {
+      const existing = getLSStore(storeName);
+      const map = new Map(existing.map((i) => [i.id, i]));
+      items.forEach((item) => map.set(item.id, item));
+      setLSStore(storeName, Array.from(map.values()));
+      return Promise.resolve(items);
+    }
+    return new Promise(async (resolve) => {
       try {
         const db = await openDatabase();
         const tx = db.transaction(storeName, 'readwrite');
         const store = tx.objectStore(storeName);
-
         items.forEach((item) => store.put(item));
-
         tx.oncomplete = () => resolve(items);
-        tx.onerror = () => reject(tx.error);
+        tx.onerror = () => {
+          // Fallback
+          const existing = getLSStore(storeName);
+          const map = new Map(existing.map((i) => [i.id, i]));
+          items.forEach((item) => map.set(item.id, item));
+          setLSStore(storeName, Array.from(map.values()));
+          resolve(items);
+        };
       } catch (e) {
-        reject(e);
+        resolve(items);
       }
     });
   }
 
   function bulkDelete(storeName, ids) {
     if (!ids || !ids.length) return Promise.resolve(0);
-    return new Promise(async (resolve, reject) => {
+    const idSet = new Set(ids);
+    if (useFallback || !dbInstance) {
+      let items = getLSStore(storeName);
+      items = items.filter((i) => !idSet.has(i.id));
+      setLSStore(storeName, items);
+      return Promise.resolve(ids.length);
+    }
+    return new Promise(async (resolve) => {
       try {
         const db = await openDatabase();
         const tx = db.transaction(storeName, 'readwrite');
         const store = tx.objectStore(storeName);
-
         ids.forEach((id) => store.delete(id));
-
         tx.oncomplete = () => resolve(ids.length);
-        tx.onerror = () => reject(tx.error);
+        tx.onerror = () => resolve(0);
       } catch (e) {
-        reject(e);
+        resolve(0);
       }
     });
   }
 
   function clearStore(storeName) {
-    return new Promise(async (resolve, reject) => {
+    if (useFallback || !dbInstance) {
+      setLSStore(storeName, []);
+      return Promise.resolve(true);
+    }
+    return new Promise(async (resolve) => {
       try {
-        const db = await openDatabase();
-        const tx = db.transaction(storeName, 'readwrite');
-        const store = tx.objectStore(storeName);
+        const store = await getStore(storeName, 'readwrite');
         const req = store.clear();
         req.onsuccess = () => resolve(true);
-        req.onerror = () => reject(req.error);
+        req.onerror = () => resolve(false);
       } catch (e) {
-        reject(e);
+        setLSStore(storeName, []);
+        resolve(true);
       }
     });
   }
@@ -275,18 +354,22 @@
     if (typeof navigator !== 'undefined' && navigator.storage && navigator.storage.estimate) {
       try {
         const estimate = await navigator.storage.estimate();
+        const usage = estimate.usage || 0;
+        const quota = estimate.quota || 0;
         return {
-          usage: estimate.usage || 0,
-          quota: estimate.quota || 0,
-          usageFormatted: formatBytes(estimate.usage || 0),
-          quotaFormatted: formatBytes(estimate.quota || 0),
-          percentage: estimate.quota ? Math.round(((estimate.usage || 0) / estimate.quota) * 100) : 0
+          usageFormatted: formatBytes(usage),
+          quotaFormatted: formatBytes(quota),
+          percentage: quota ? Math.round((usage / quota) * 100) : 0,
+          isFallback: useFallback
         };
-      } catch (e) {
-        console.warn('Storage estimate failed:', e);
-      }
+      } catch (e) {}
     }
-    return { usage: 0, quota: 0, usageFormatted: 'Unknown', quotaFormatted: 'Unknown', percentage: 0 };
+    return {
+      usageFormatted: 'Local',
+      quotaFormatted: 'Unlimited',
+      percentage: 0,
+      isFallback: useFallback
+    };
   }
 
   function formatBytes(bytes) {
@@ -297,11 +380,10 @@
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
   }
 
-  return {
+  const db = {
     openDatabase,
     getAll,
     getById,
-    getByIndex,
     getCount,
     add,
     put,
@@ -310,6 +392,13 @@
     bulkDelete,
     clearStore,
     getStorageEstimate,
+    isFallbackActive: () => useFallback,
     DEFAULT_CATEGORIES
   };
-});
+
+  E.db = db;
+  if (typeof module !== 'undefined' && module.exports) {
+    Object.assign(module.exports, db);
+    module.exports.db = db;
+  }
+})(typeof window !== 'undefined' ? (window.Expensia = window.Expensia || {}) : (module.exports = {}));

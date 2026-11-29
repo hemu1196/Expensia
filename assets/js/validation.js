@@ -1,17 +1,10 @@
 /**
- * Expensia - Input Validation & Error Handling Module
- * Designed & Developed by Hemchandra.
+ * EXPENSIA - Form, Input & Schema Validation Module
+ * Namespace: window.Expensia.validation
  */
 
-(function (root, factory) {
-  if (typeof module === 'object' && module.exports) {
-    module.exports = factory(root);
-  } else {
-    root.ExpensiaValidation = factory(root);
-  }
-})(typeof self !== 'undefined' ? self : this, function (root) {
+(function (E) {
   'use strict';
-  root = root || (typeof window !== 'undefined' ? window : (typeof self !== 'undefined' ? self : globalThis));
 
   const ALLOWED_PAYMENT_METHODS = [
     'Cash',
@@ -45,7 +38,7 @@
     }
 
     if (!data.category || !String(data.category).trim()) {
-      errors.push({ field: 'category', message: 'Please select a category.' });
+      errors.push({ field: 'category', message: 'Please select an expense category.' });
     }
 
     if (data.paymentMethod && !ALLOWED_PAYMENT_METHODS.includes(data.paymentMethod)) {
@@ -71,7 +64,7 @@
     if (!ALLOWED_MIME_TYPES.includes(file.type)) {
       return {
         isValid: false,
-        error: 'Only PNG, JPEG, WEBP images or PDF documents are supported for receipts.'
+        error: 'Only PNG, JPEG, WEBP images or PDF files are supported for receipts.'
       };
     }
 
@@ -86,11 +79,11 @@
     }
 
     if (!data.customerName || !String(data.customerName).trim()) {
-      errors.push({ field: 'customerName', message: 'Customer name is required.' });
+      errors.push({ field: 'customerName', message: 'Customer / Client name is required.' });
     }
 
     if (!data.issueDate || !/^\d{4}-\d{2}-\d{2}$/.test(data.issueDate)) {
-      errors.push({ field: 'issueDate', message: 'Issue date is required.' });
+      errors.push({ field: 'issueDate', message: 'Valid issue date is required.' });
     }
 
     if (!data.items || !Array.isArray(data.items) || data.items.length === 0) {
@@ -149,7 +142,7 @@
       if (data.appName !== 'Expensia' && !data.expensiaVersion && !data.expenses) {
         return {
           isValid: false,
-          error: 'Unrecognized backup file. This file does not appear to be an Expensia backup.'
+          error: 'Unrecognized backup format. This file does not appear to be an Expensia backup.'
         };
       }
 
@@ -175,7 +168,7 @@
     }
   }
 
-  return {
+  const validation = {
     validateExpense,
     validateFileAttachment,
     validateCustomerInvoice,
@@ -185,4 +178,10 @@
     MAX_FILE_SIZE_BYTES,
     ALLOWED_MIME_TYPES
   };
-});
+
+  E.validation = validation;
+  if (typeof module !== 'undefined' && module.exports) {
+    Object.assign(module.exports, validation);
+    module.exports.validation = validation;
+  }
+})(typeof window !== 'undefined' ? (window.Expensia = window.Expensia || {}) : (module.exports = {}));

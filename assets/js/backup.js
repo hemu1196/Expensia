@@ -1,30 +1,23 @@
 /**
- * Expensia - Complete JSON Backup & Restore Module
- * Full data backup, duplicate detection, schema validation & merge/replace options.
- * Designed & Developed by Hemchandra.
+ * EXPENSIA - Complete JSON Backup & Restore Module
+ * Namespace: window.Expensia.backup
  */
 
-(function (root, factory) {
-  if (typeof module === 'object' && module.exports) {
-    module.exports = factory(root);
-  } else {
-    root.ExpensiaBackup = factory(root);
-  }
-})(typeof self !== 'undefined' ? self : this, function (root) {
+(function (E) {
   'use strict';
-  root = root || (typeof window !== 'undefined' ? window : (typeof self !== 'undefined' ? self : globalThis));
 
   async function createFullBackup() {
-    const db = root.ExpensiaDB;
-    const storage = root.ExpensiaStorage;
-    const utils = root.ExpensiaUtils;
+    const db = E.db || (typeof window !== 'undefined' && window.Expensia && window.Expensia.db);
+    const storage = E.storage || (typeof window !== 'undefined' && window.Expensia && window.Expensia.storage);
+    const utils = E.utils || (typeof window !== 'undefined' && window.Expensia && window.Expensia.utils);
 
-    const [expenses, invoices, budgets, categories, attachments] = await Promise.all([
+    const [expenses, invoices, budgets, categories, attachments, history] = await Promise.all([
       db.getAll('expenses'),
       db.getAll('invoices'),
       db.getAll('budgets'),
       db.getAll('categories'),
-      db.getAll('attachments')
+      db.getAll('attachments'),
+      db.getAll('history')
     ]);
 
     const settings = storage ? storage.getSettings() : {};
@@ -46,30 +39,33 @@
       invoices,
       budgets,
       categories,
-      attachments
+      attachments,
+      history
     };
 
     const jsonStr = JSON.stringify(backupPayload, null, 2);
     const todayStr = utils.getTodayISO();
     const fileName = `expensia_backup_${todayStr}.json`;
 
-    const blob = new Blob([jsonStr], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = fileName;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    if (typeof document !== 'undefined') {
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
 
-    return backupPayload.stats;
+    return backupPayload;
   }
 
   async function restoreFromBackup(backupData, restoreMode = 'merge') {
-    const db = root.ExpensiaDB;
-    const storage = root.ExpensiaStorage;
-    const validation = root.ExpensiaValidation;
+    const db = E.db || (typeof window !== 'undefined' && window.Expensia && window.Expensia.db);
+    const storage = E.storage || (typeof window !== 'undefined' && window.Expensia && window.Expensia.storage);
+    const validation = E.validation || (typeof window !== 'undefined' && window.Expensia && window.Expensia.validation);
 
     const validationResult = validation.validateBackupJSON(backupData);
     if (!validationResult.isValid) {
@@ -79,13 +75,13 @@
     const payload = validationResult.data;
 
     if (restoreMode === 'replace') {
-      // Clear existing stores
       await Promise.all([
         db.clearStore('expenses'),
         db.clearStore('invoices'),
         db.clearStore('budgets'),
         db.clearStore('categories'),
-        db.clearStore('attachments')
+        db.clearStore('attachments'),
+        db.clearStore('history')
       ]);
 
       if (payload.expenses && payload.expenses.length) await db.bulkAdd('expenses', payload.expenses);
@@ -93,6 +89,7 @@
       if (payload.budgets && payload.budgets.length) await db.bulkAdd('budgets', payload.budgets);
       if (payload.categories && payload.categories.length) await db.bulkAdd('categories', payload.categories);
       if (payload.attachments && payload.attachments.length) await db.bulkAdd('attachments', payload.attachments);
+      if (payload.history && payload.history.length) await db.bulkAdd('history', payload.history);
       if (payload.settings && storage) storage.saveSettings(payload.settings);
 
       return {
@@ -102,7 +99,6 @@
         restoredBudgets: (payload.budgets || []).length
       };
     } else {
-      // Merge mode: check existing records to detect duplicates
       const [existingExpenses, existingInvoices, existingBudgets] = await Promise.all([
         db.getAll('expenses'),
         db.getAll('invoices'),
@@ -110,14 +106,14 @@
       ]);
 
       const existingExpenseIds = new Set(existingExpenses.map((e) => e.id));
-      const existingExpenseFingerprints = new Set(
+      const existingFingerprints = new Set(
         existingExpenses.map((e) => `${e.date}_${(e.title || '').toLowerCase()}_${e.amount}`)
       );
 
       const expensesToAdd = (payload.expenses || []).filter((e) => {
         if (existingExpenseIds.has(e.id)) return false;
         const fp = `${e.date}_${(e.title || '').toLowerCase()}_${e.amount}`;
-        return !existingExpenseFingerprints.has(fp);
+        return !existingFingerprints.has(fp);
       });
 
       const existingInvNumbers = new Set(existingInvoices.map((i) => i.invoiceNumber));
@@ -142,8 +138,14 @@
     }
   }
 
-  return {
+  const backup = {
     createFullBackup,
     restoreFromBackup
   };
-});
+
+  E.backup = backup;
+  if (typeof module !== 'undefined' && module.exports) {
+    Object.assign(module.exports, backup);
+    module.exports.backup = backup;
+  }
+})(typeof window !== 'undefined' ? (window.Expensia = window.Expensia || {}) : (module.exports = {}));

@@ -5,17 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Expensia — Complete Expense Management & Invoice Generator</title>
   <meta name="description" content="Track Smarter. Spend Wiser. Stay Organized. Modern financial dashboard, expense tracking, budget planner, and professional invoice generator."/>
-  <meta name="theme-color" content="#0f172a"/>
+  <meta name="theme-color" content="#0F172A"/>
   <meta name="author" content="Hemchandra"/>
 
-  <!-- PWA Manifest & Icons -->
+  <!-- PWA Manifest & App Icons -->
   <link rel="manifest" href="manifest.json"/>
   <link rel="apple-touch-icon" href="assets/images/icon-192.png"/>
   <link rel="icon" type="image/png" href="assets/images/icon-192.png"/>
 
-  <!-- Application Stylesheets -->
-  <link rel="stylesheet" href="assets/css/style.css"/>
+  <!-- Application Stylesheets (Strict Dependency Order) -->
+  <link rel="stylesheet" href="assets/css/tokens.css"/>
+  <link rel="stylesheet" href="assets/css/base.css"/>
   <link rel="stylesheet" href="assets/css/layout.css"/>
+  <link rel="stylesheet" href="assets/css/components.css"/>
   <link rel="stylesheet" href="assets/css/dashboard.css"/>
   <link rel="stylesheet" href="assets/css/expenses.css"/>
   <link rel="stylesheet" href="assets/css/invoices.css"/>
@@ -23,223 +25,265 @@
   <link rel="stylesheet" href="assets/css/responsive.css"/>
 </head>
 <body>
-  <div class="app-wrapper">
+  <div class="app-container">
 
-    <!-- Mobile Sidebar Backdrop Overlay -->
-    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <!-- Mobile Off-Canvas Sidebar Backdrop -->
+    <div class="mobile-sidebar-overlay" id="mobile-sidebar-overlay" data-action="toggle-mobile-menu"></div>
 
     <!-- Application Sidebar -->
     <aside class="app-sidebar" id="app-sidebar">
-      <div class="sidebar-brand">
-        <div class="brand-icon">₹</div>
-        <div class="brand-info">
-          <span class="brand-title">EXPENSIA</span>
-          <span class="brand-tagline">Track Smarter &middot; Spend Wiser</span>
+      <div class="sidebar-header">
+        <div class="brand-badge">
+          <div class="brand-logo-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3h12M6 8h12M6 13l7.5 8M6 13h4a4 4 0 0 0 0-8"/>
+            </svg>
+          </div>
+          <div class="brand-text-wrap">
+            <span class="brand-title">EXPENSIA</span>
+            <span class="brand-tagline">Track Smarter &bull; Spend Wiser</span>
+          </div>
         </div>
       </div>
 
-      <nav class="sidebar-nav" role="navigation" aria-label="Main Navigation">
-        <div class="nav-section-title">Overview</div>
-        <a href="#dashboard" class="nav-item active" data-view="dashboard">
-          <span class="nav-icon">📊</span>
+      <nav class="sidebar-menu" role="navigation" aria-label="Main Navigation">
+        <div class="menu-group-label">Overview</div>
+        <div class="nav-link active" data-action="navigate" data-param="dashboard" role="button" tabindex="0">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>
+            </svg>
+          </span>
           <span>Dashboard</span>
-        </a>
-        <a href="#expenses" class="nav-item" data-view="expenses">
-          <span class="nav-icon">💳</span>
+        </div>
+        <div class="nav-link" data-action="navigate" data-param="expenses" role="button" tabindex="0">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+          </span>
           <span>Expenses</span>
-        </a>
-        <a href="#invoices" class="nav-item" data-view="invoices">
-          <span class="nav-icon">🧾</span>
+        </div>
+        <div class="nav-link" data-action="navigate" data-param="invoices" role="button" tabindex="0">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </span>
           <span>Invoices</span>
-        </a>
+        </div>
 
-        <div class="nav-section-title">Planning & Insights</div>
-        <a href="#budgets" class="nav-item" data-view="budgets">
-          <span class="nav-icon">🎯</span>
+        <div class="menu-group-label">Planning & Insights</div>
+        <div class="nav-link" data-action="navigate" data-param="budgets" role="button" tabindex="0">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+            </svg>
+          </span>
           <span>Budgets</span>
-        </a>
-        <a href="#analytics" class="nav-item" data-view="analytics">
-          <span class="nav-icon">📈</span>
+        </div>
+        <div class="nav-link" data-action="navigate" data-param="analytics" role="button" tabindex="0">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+          </span>
           <span>Analytics</span>
-        </a>
-        <a href="#calendar" class="nav-item" data-view="calendar">
-          <span class="nav-icon">📅</span>
+        </div>
+        <div class="nav-link" data-action="navigate" data-param="calendar" role="button" tabindex="0">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </span>
           <span>Calendar</span>
-        </a>
+        </div>
 
-        <div class="nav-section-title">Management</div>
-        <a href="#history" class="nav-item" data-view="history">
-          <span class="nav-icon">📜</span>
+        <div class="menu-group-label">Management</div>
+        <div class="nav-link" data-action="navigate" data-param="history" role="button" tabindex="0">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </span>
           <span>History</span>
-        </a>
-        <a href="#reports" class="nav-item" data-view="reports">
-          <span class="nav-icon">📁</span>
+        </div>
+        <div class="nav-link" data-action="navigate" data-param="reports" role="button" tabindex="0">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </span>
           <span>Reports & Export</span>
-        </a>
-        <a href="#settings" class="nav-item" data-view="settings">
-          <span class="nav-icon">⚙️</span>
+        </div>
+        <div class="nav-link" data-action="navigate" data-param="settings" role="button" tabindex="0">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </span>
           <span>Settings</span>
-        </a>
+        </div>
       </nav>
 
       <div class="sidebar-footer">
-        <div class="user-profile-badge">
-          <div class="user-avatar" id="header-user-avatar">U</div>
-          <div class="user-meta">
-            <span class="user-name-display" id="header-user-name">User</span>
-            <span class="user-role-display">Local Browser Storage</span>
-          </div>
+        <div class="profile-avatar" id="user-avatar-badge">U</div>
+        <div class="profile-info">
+          <span class="profile-name" id="user-name-badge">User</span>
+          <span class="profile-status">Offline-First Ready</span>
         </div>
       </div>
     </aside>
 
-    <!-- Main Content Area -->
+    <!-- Main Content Shell -->
     <div class="app-main">
 
-      <!-- Header Top Bar -->
-      <header class="app-header">
-        <div class="header-left">
-          <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Toggle navigation menu">☰</button>
-          <div class="page-title-group">
-            <h2 id="current-page-title">Financial Overview</h2>
+      <!-- Storage Fallback Warning Banner (Conditional) -->
+      <div id="storage-fallback-banner" class="banner banner-warning" style="display: none; padding: 0.75rem 2rem; background: #FEF3C7; color: #92400E; font-size: 0.85rem; font-weight: 500; align-items: center; justify-content: space-between; border-bottom: 1px solid #FDE68A;">
+        <span>⚠️ IndexedDB is restricted in this session. Running on LocalStorage fallback (5MB limit).</span>
+      </div>
+
+      <!-- Sticky Topbar -->
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-trigger" data-action="toggle-mobile-menu" aria-label="Toggle navigation menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="topbar-title-group">
+            <h1 class="topbar-title" id="topbar-page-title">Financial Overview</h1>
           </div>
         </div>
-        <div class="header-right">
-          <span class="badge badge-warning" id="offline-status-badge" style="display: none;">Offline Mode</span>
-          <button class="btn btn-primary btn-sm" id="btn-quick-add-expense">➕ Add Expense</button>
-          <button class="theme-toggle-btn" id="theme-toggle-btn" title="Toggle theme">🌓</button>
+
+        <div class="topbar-right">
+          <div class="search-shortcut-pill" id="global-search-trigger" title="Quick Search (Press /)" role="button" tabindex="0">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <span>Search</span>
+            <span class="kbd-badge">/</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" data-action="toggle-theme" title="Toggle Light/Dark Theme" aria-label="Toggle theme">
+            🌓 Theme
+          </button>
+          <button class="btn btn-primary btn-sm" data-action="open-expense-drawer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            <span>Add Expense</span>
+            <span class="kbd-badge" style="background: rgba(255,255,255,0.2); border-color: transparent; color: #FFFFFF;">N</span>
+          </button>
         </div>
       </header>
 
-      <!-- Main Scrollable Content Container -->
-      <main class="app-content" id="app-content">
-
-        <!-- Legacy Migration Notification Banner -->
-        <div id="migration-notice-banner" class="notice-banner notice-success" style="display: none;"></div>
+      <!-- Dynamic Views Container -->
+      <main class="app-content">
 
         <!-- ==============================================
              1. DASHBOARD VIEW
              ============================================== -->
         <section class="app-view active" id="view-dashboard">
           <div class="dashboard-toolbar">
-            <div class="dashboard-period-selector">
-              <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Period:</span>
-              <select id="dash-month-select" aria-label="Select Dashboard Month"></select>
-              <select id="dash-year-select" aria-label="Select Dashboard Year"></select>
+            <div class="period-selectors">
+              <select id="dashboard-month-select" class="form-control" style="width: auto;"></select>
+              <select id="dashboard-year-select" class="form-control" style="width: auto;"></select>
             </div>
-            <div class="dashboard-quick-actions">
-              <button class="btn btn-secondary btn-sm" onclick="window.ExpensiaApp.openCreateInvoiceModal()">🧾 Create Invoice</button>
-              <button class="btn btn-secondary btn-sm" onclick="window.ExpensiaApp.openSetBudgetModal('overall', 0)">🎯 Set Budget</button>
-              <button class="btn btn-secondary btn-sm" onclick="window.ExpensiaApp.loadDemoData()" title="Populate realistic demo transactions">✨ Load Demo</button>
+            <div class="quick-actions">
+              <button class="btn btn-secondary btn-sm" data-action="open-create-invoice">🧾 Create Invoice</button>
+              <button class="btn btn-secondary btn-sm" data-action="open-set-budget" data-param="overall">🎯 Set Budget</button>
+              <button class="btn btn-secondary btn-sm" data-action="load-demo-data" title="Populate realistic sample records">✨ Load Demo</button>
             </div>
           </div>
 
-          <!-- 6 Metric Cards -->
+          <!-- Summary Metric Cards -->
           <div class="metric-cards-grid">
-            <div class="metric-card">
-              <div class="metric-card-top">
-                <span class="metric-title">This Month</span>
-                <span class="metric-icon-wrap green">₹</span>
+            <div class="card metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Total Expenses This Month</span>
+                <span class="metric-icon-box emerald">₹</span>
               </div>
-              <div class="metric-value" id="dash-total-month">₹0.00</div>
-              <div class="metric-comparison" id="dash-mom-badge">Calculating...</div>
+              <div class="metric-value tabular-nums" id="dash-stat-total">₹0.00</div>
+              <div class="metric-sub" id="dash-stat-mom">Comparing with last month...</div>
             </div>
 
-            <div class="metric-card">
-              <div class="metric-card-top">
-                <span class="metric-title">This Year</span>
-                <span class="metric-icon-wrap blue">📅</span>
+            <div class="card metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Transactions</span>
+                <span class="metric-icon-box indigo">🔢</span>
               </div>
-              <div class="metric-value" id="dash-total-year">₹0.00</div>
-              <div class="metric-comparison neutral">Cumulative annual spending</div>
+              <div class="metric-value tabular-nums" id="dash-stat-tx-count">0</div>
+              <div class="metric-sub">Recorded this period</div>
             </div>
 
-            <div class="metric-card">
-              <div class="metric-card-top">
-                <span class="metric-title">Transactions</span>
-                <span class="metric-icon-wrap purple">🔢</span>
+            <div class="card metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Daily Average Spending</span>
+                <span class="metric-icon-box amber">⚡</span>
               </div>
-              <div class="metric-value" id="dash-tx-count">0</div>
-              <div class="metric-comparison neutral">Recorded this month</div>
+              <div class="metric-value tabular-nums" id="dash-stat-daily-avg">₹0.00</div>
+              <div class="metric-sub">Across active month days</div>
             </div>
 
-            <div class="metric-card">
-              <div class="metric-card-top">
-                <span class="metric-title">Daily Average</span>
-                <span class="metric-icon-wrap amber">⚡</span>
+            <div class="card metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Remaining Monthly Budget</span>
+                <span class="metric-icon-box emerald">🎯</span>
               </div>
-              <div class="metric-value" id="dash-daily-avg">₹0.00</div>
-              <div class="metric-comparison neutral">Average daily expenditure</div>
-            </div>
-
-            <div class="metric-card">
-              <div class="metric-card-top">
-                <span class="metric-title">Remaining Budget</span>
-                <span class="metric-icon-wrap green">🎯</span>
-              </div>
-              <div class="metric-value" id="dash-remaining-budget">—</div>
-              <div class="metric-comparison" id="dash-budget-badge">Budget status</div>
-            </div>
-
-            <div class="metric-card">
-              <div class="metric-card-top">
-                <span class="metric-title">Top Category</span>
-                <span class="metric-icon-wrap purple">🏆</span>
-              </div>
-              <div class="metric-value" id="dash-top-category" style="font-size: 1.25rem;">—</div>
-              <div class="metric-comparison neutral" id="dash-top-category-amount">₹0.00</div>
+              <div class="metric-value tabular-nums" id="dash-stat-budget-left">—</div>
+              <div class="metric-sub" id="dash-stat-budget-sub">Set a monthly budget to track</div>
             </div>
           </div>
 
-          <!-- Charts Grid -->
+          <!-- Visualizations & Charts -->
           <div class="dashboard-charts-grid">
-            <div class="card chart-card">
+            <div class="card">
               <div class="card-header">
                 <div>
-                  <h3 class="card-title">Monthly Spending Trend</h3>
-                  <p class="card-subtitle">Daily expenditure breakdown across the month</p>
+                  <h3 class="card-title">Daily Spending Trend</h3>
+                  <p class="card-subtitle">Cumulative day-by-day expenditure</p>
                 </div>
               </div>
-              <div class="chart-container-box">
-                <canvas id="dash-trend-chart" class="chart-canvas-wrapper"></canvas>
+              <div class="chart-canvas-wrap">
+                <canvas id="dash-trend-canvas"></canvas>
               </div>
             </div>
 
-            <div class="card chart-card">
+            <div class="card">
               <div class="card-header">
                 <div>
                   <h3 class="card-title">Category Breakdown</h3>
-                  <p class="card-subtitle">Spending distribution by category</p>
+                  <p class="card-subtitle">Spending distribution across categories</p>
                 </div>
               </div>
-              <div class="chart-container-box">
-                <canvas id="dash-category-chart" class="chart-canvas-wrapper"></canvas>
+              <div class="chart-canvas-wrap">
+                <canvas id="dash-donut-canvas"></canvas>
               </div>
             </div>
           </div>
 
-          <!-- Split Grid: Recent Transactions & Budget Progress -->
-          <div class="dashboard-split-grid">
+          <!-- Bottom Split: Budget Utilization & Recent Transactions -->
+          <div class="dashboard-bottom-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Monthly Budget Progress</h3>
+                  <p class="card-subtitle">Real-time spend vs threshold</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-action="navigate" data-param="budgets">View All Budgets &rarr;</button>
+              </div>
+              <div id="dash-budget-meter-box"></div>
+            </div>
+
             <div class="card">
               <div class="card-header">
                 <div>
                   <h3 class="card-title">Recent Transactions</h3>
-                  <p class="card-subtitle">Your latest recorded expense entries</p>
+                  <p class="card-subtitle">Latest recorded expenses</p>
                 </div>
-                <button class="btn btn-secondary btn-sm" onclick="window.ExpensiaApp.navigateTo('expenses')">View All</button>
+                <button class="btn btn-ghost btn-sm" data-action="navigate" data-param="expenses">View All &rarr;</button>
               </div>
-              <div id="dash-recent-tx-list"></div>
-            </div>
-
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <h3 class="card-title">Budget Utilization</h3>
-                  <p class="card-subtitle">Live progress against your monthly target</p>
-                </div>
-                <button class="btn btn-secondary btn-sm" onclick="window.ExpensiaApp.navigateTo('budgets')">Manage</button>
-              </div>
-              <div id="dash-budget-progress-box"></div>
+              <div id="dash-recent-list"></div>
             </div>
           </div>
         </section>
@@ -248,174 +292,168 @@
              2. EXPENSES VIEW
              ============================================== -->
         <section class="app-view" id="view-expenses">
-          <div class="expenses-filter-bar">
-            <div class="filter-row-primary">
-              <div class="search-input-wrap">
-                <span class="search-icon">🔍</span>
-                <input type="text" id="filter-expense-search" class="form-control" placeholder="Search by title, description, or notes..."/>
+          <div class="toolbar-card card" style="margin-bottom: 1.5rem;">
+            <div class="expense-filters-bar">
+              <div style="flex: 2; min-width: 220px;">
+                <input type="text" id="filter-search-input" class="form-control" placeholder="Search by title, description, notes, ref..."/>
               </div>
-              <select id="filter-expense-category" class="filter-select" aria-label="Filter by Category">
-                <option value="all">All Categories</option>
-              </select>
-              <select id="filter-expense-payment" class="filter-select" aria-label="Filter by Payment Method">
-                <option value="all">All Payment Methods</option>
-                <option value="Cash">Cash</option>
-                <option value="UPI">UPI</option>
-                <option value="Credit Card">Credit Card</option>
-                <option value="Debit Card">Debit Card</option>
-                <option value="Net Banking">Net Banking</option>
-                <option value="Bank Transfer">Bank Transfer</option>
-                <option value="Other">Other</option>
-              </select>
-              <select id="filter-expense-sort" class="filter-select" aria-label="Sort Expenses">
-                <option value="date_desc">Date: Newest First</option>
-                <option value="date_asc">Date: Oldest First</option>
-                <option value="amount_desc">Amount: Highest First</option>
-                <option value="amount_asc">Amount: Lowest First</option>
-                <option value="title_asc">Title: A to Z</option>
-              </select>
-              <button class="btn btn-primary btn-sm" onclick="window.ExpensiaApp.openAddExpenseModal()">➕ Add Expense</button>
-            </div>
-            <div class="filter-row-secondary">
-              <div class="filter-chip-group">
-                <span style="font-size: 0.76rem; font-weight: 600; color: var(--text-muted);">Date Range:</span>
-                <input type="date" id="filter-expense-start-date" class="filter-date-input" aria-label="Start Date"/>
-                <span style="font-size: 0.78rem; color: var(--text-muted);">&ndash;</span>
-                <input type="date" id="filter-expense-end-date" class="filter-date-input" aria-label="End Date"/>
+              <div style="flex: 1; min-width: 160px;">
+                <select id="filter-cat-select" class="form-control">
+                  <option value="">All Categories</option>
+                </select>
               </div>
-              <div class="filter-chip-group">
-                <span style="font-size: 0.76rem; font-weight: 600; color: var(--text-muted);">Amount (₹):</span>
-                <input type="number" id="filter-expense-min" class="filter-date-input" placeholder="Min" style="width: 80px;" min="0"/>
-                <span style="font-size: 0.78rem; color: var(--text-muted);">&ndash;</span>
-                <input type="number" id="filter-expense-max" class="filter-date-input" placeholder="Max" style="width: 80px;" min="0"/>
+              <div style="flex: 1; min-width: 160px;">
+                <select id="filter-pay-select" class="form-control">
+                  <option value="">All Payment Methods</option>
+                  <option value="UPI">UPI</option>
+                  <option value="Net Banking">Net Banking</option>
+                  <option value="Credit Card">Credit Card</option>
+                  <option value="Debit Card">Debit Card</option>
+                  <option value="Cash">Cash</option>
+                  <option value="Other">Other</option>
+                </select>
               </div>
-              <div style="margin-left: auto; font-size: 0.8rem; color: var(--text-muted);" id="expenses-filter-count">
-                0 transactions
+              <div style="flex: 1; min-width: 150px;">
+                <select id="filter-sort-select" class="form-control">
+                  <option value="date-desc">Newest First</option>
+                  <option value="date-asc">Oldest First</option>
+                  <option value="amount-desc">Highest Amount</option>
+                  <option value="amount-asc">Lowest Amount</option>
+                </select>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span id="expenses-count-pill" class="badge badge-neutral">0 expenses</span>
+                <button class="btn btn-primary btn-sm" data-action="open-expense-drawer">➕ Add Expense</button>
               </div>
             </div>
           </div>
 
-          <!-- Bulk Selection Toolbar -->
-          <div class="bulk-selection-bar" id="expenses-bulk-bar" style="display: none;">
-            <div class="bulk-selection-info">
-              <span id="bulk-selected-count-label">0 items selected</span>
-            </div>
-            <div class="bulk-selection-actions">
-              <button class="btn btn-danger btn-sm" onclick="window.ExpensiaApp.bulkDeleteExpenses()">🗑️ Delete Selected</button>
-            </div>
+          <!-- Bulk Action Bar -->
+          <div class="bulk-action-bar" id="expenses-bulk-bar" style="display: none;">
+            <span id="bulk-selected-count">0 items selected</span>
+            <button class="btn btn-danger btn-sm" data-action="bulk-delete-expenses">🗑️ Delete Selected</button>
           </div>
 
-          <!-- Expenses Table -->
-          <div class="card" style="padding: 0; overflow: hidden;" id="expenses-table-wrap">
+          <!-- Expenses Data Table -->
+          <div class="card" id="expenses-table-card">
             <div class="table-responsive">
-              <table class="app-table">
+              <table class="data-table">
                 <thead>
                   <tr>
-                    <th style="width: 40px; text-align: center;"><input type="checkbox" id="expense-select-all" aria-label="Select all rows"/></th>
-                    <th style="width: 50px;">#</th>
+                    <th style="width: 40px; text-align: center;">
+                      <input type="checkbox" id="expense-select-all" class="form-checkbox"/>
+                    </th>
                     <th>Date</th>
-                    <th>Expense Details</th>
-                    <th>Category</th>
-                    <th>Amount</th>
-                    <th>Payment</th>
-                    <th style="text-align: right; width: 150px;">Actions</th>
+                    <th>Title & Category</th>
+                    <th>Method</th>
+                    <th>Reimbursable</th>
+                    <th class="text-right">Amount</th>
+                    <th class="text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody id="expenses-table-body"></tbody>
+                <tbody id="expenses-table-tbody"></tbody>
               </table>
             </div>
-          </div>
 
-          <!-- Empty State -->
-          <div class="card empty-state" id="expenses-empty-state" style="display: none;">
-            <span class="empty-state-icon">💳</span>
-            <h3 class="empty-state-title">No Expenses Found</h3>
-            <p class="empty-state-desc">You haven't recorded any expenses matching your criteria yet.</p>
-            <button class="btn btn-primary" onclick="window.ExpensiaApp.openAddExpenseModal()">Add Your First Expense</button>
+            <!-- Empty State -->
+            <div id="expenses-empty-state" class="empty-state" style="display: none;">
+              <div class="empty-state-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+                </svg>
+              </div>
+              <h4 class="empty-state-title">No expenses found</h4>
+              <p class="empty-state-desc">Start tracking your personal or business expenses offline. Every record stays safely in your browser.</p>
+              <button class="btn btn-primary" data-action="open-expense-drawer">Add Your First Expense</button>
+            </div>
           </div>
         </section>
 
         <!-- ==============================================
-             3. INVOICES & STATEMENTS VIEW
+             3. INVOICES VIEW
              ============================================== -->
         <section class="app-view" id="view-invoices">
-          <div class="invoice-subnav">
-            <button class="invoice-subnav-btn active" id="invoice-tab-customer">Professional Customer Invoices</button>
-            <button class="invoice-subnav-btn" id="invoice-tab-statement">Monthly Expense Statements</button>
+          <!-- Invoices Subnav Tabs -->
+          <div class="subnav-tabs" style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-light); padding-bottom: 0.5rem;">
+            <button class="btn btn-ghost subnav-btn active" data-action="switch-invoice-subtab" data-param="customer">Customer Invoices</button>
+            <button class="btn btn-ghost subnav-btn" data-action="switch-invoice-subtab" data-param="statement">Monthly Expense Statement</button>
           </div>
 
-          <!-- SUBTAB 1: Customer Invoices -->
-          <div id="invoices-customer-container">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; flex-wrap: wrap; gap: 0.8rem;">
+          <!-- Tab 1: Customer Invoices -->
+          <div id="invoices-customer-wrap">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
               <div>
-                <h3>Customer Invoices</h3>
-                <p style="font-size: 0.82rem;">Create and manage professional invoices for your clients and customers</p>
+                <h3 style="font-size: 1.15rem; font-weight: 700;">Customer Invoices</h3>
+                <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">Generate professional GST/Tax invoices with print & PDF support.</p>
               </div>
-              <button class="btn btn-primary" onclick="window.ExpensiaApp.openCreateInvoiceModal()">➕ Create Customer Invoice</button>
+              <button class="btn btn-primary btn-sm" data-action="open-create-invoice">➕ Create Invoice</button>
             </div>
 
-            <div class="card" style="padding: 0; overflow: hidden;" id="customer-invoices-table-wrap">
+            <div class="card" id="invoices-table-card">
               <div class="table-responsive">
-                <table class="app-table">
+                <table class="data-table">
                   <thead>
                     <tr>
                       <th>Invoice #</th>
                       <th>Customer</th>
                       <th>Issue Date</th>
                       <th>Due Date</th>
-                      <th>Grand Total</th>
-                      <th>Balance Due</th>
                       <th>Status</th>
-                      <th style="text-align: right;">Actions</th>
+                      <th class="text-right">Grand Total</th>
+                      <th class="text-right">Balance Due</th>
+                      <th class="text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody id="customer-invoices-tbody"></tbody>
+                  <tbody id="invoices-table-tbody"></tbody>
                 </table>
               </div>
-            </div>
 
-            <div class="card empty-state" id="customer-invoices-empty" style="display: none;">
-              <span class="empty-state-icon">🧾</span>
-              <h3 class="empty-state-title">No Customer Invoices Yet</h3>
-              <p class="empty-state-desc">Create your first professional invoice with custom line items, tax, and PDF export.</p>
-              <button class="btn btn-primary" onclick="window.ExpensiaApp.openCreateInvoiceModal()">Create Customer Invoice</button>
+              <div id="invoices-empty-state" class="empty-state" style="display: none;">
+                <div class="empty-state-icon">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                  </svg>
+                </div>
+                <h4 class="empty-state-title">No invoices created yet</h4>
+                <p class="empty-state-desc">Create professional invoices with automated tax calculation, payment tracking, and print output.</p>
+                <button class="btn btn-primary" data-action="open-create-invoice">Create Customer Invoice</button>
+              </div>
             </div>
           </div>
 
-          <!-- SUBTAB 2: Monthly Expense Statements -->
-          <div id="invoices-statement-container" style="display: none;">
+          <!-- Tab 2: Monthly Expense Statement -->
+          <div id="invoices-statement-wrap" style="display: none;">
             <div class="card" style="margin-bottom: 1.5rem;">
               <div class="card-header">
                 <div>
                   <h3 class="card-title">Generate Monthly Expense Statement</h3>
-                  <p class="card-subtitle">Compile your daily personal or business expenses into an official printable statement</p>
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="stm-prepared-by">Prepared By <span class="req">*</span></label>
-                  <input type="text" id="stm-prepared-by" class="form-control" placeholder="Your Name or Designation"/>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="stm-month-select">Statement Month</label>
-                  <select id="stm-month-select" class="form-control" onchange="window.ExpensiaApp.loadStatementExpensesPicker()"></select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="stm-year-select">Statement Year</label>
-                  <select id="stm-year-select" class="form-control" onchange="window.ExpensiaApp.loadStatementExpensesPicker()"></select>
+                  <p class="card-subtitle">Consolidate categorized expenses for reimbursement, tax filing, or accounting review.</p>
                 </div>
               </div>
 
-              <!-- Included Expense Items Checklist -->
-              <div id="stm-expense-picker-list" style="margin-top: 1rem;"></div>
-
-              <div class="form-group" style="margin-top: 1rem;">
-                <label class="form-label" for="stm-notes">Optional Statement Notes / Declaration</label>
-                <textarea id="stm-notes" class="form-control" placeholder="e.g. Certified that these expenses were incurred on official company duties."></textarea>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
+                <div class="form-group">
+                  <label class="form-label" for="stm-month-sel">Statement Month</label>
+                  <select id="stm-month-sel" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="stm-year-sel">Statement Year</label>
+                  <select id="stm-year-sel" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="stm-prep-name">Prepared By</label>
+                  <input type="text" id="stm-prep-name" class="form-control" placeholder="e.g. Hemchandra"/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="stm-notes-inp">Approval / Internal Memo</label>
+                  <input type="text" id="stm-notes-inp" class="form-control" placeholder="e.g. Monthly corporate reimbursement claim"/>
+                </div>
               </div>
 
-              <div style="margin-top: 1.2rem; display: flex; justify-content: flex-end;">
-                <button class="btn btn-primary" onclick="window.ExpensiaApp.generateAndPreviewStatement()">📄 Generate & Preview Statement</button>
+              <div id="stm-checklist-box" style="margin-bottom: 1.5rem;"></div>
+
+              <div style="display: flex; justify-content: flex-end;">
+                <button class="btn btn-primary" data-action="generate-statement">📄 Generate & Preview Statement</button>
               </div>
             </div>
           </div>
@@ -425,106 +463,72 @@
              4. BUDGETS VIEW
              ============================================== -->
         <section class="app-view" id="view-budgets">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.4rem; flex-wrap: wrap; gap: 0.8rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
             <div>
-              <h3>Monthly Budget Planner</h3>
-              <p style="font-size: 0.82rem;">Set spending targets for <strong id="budgets-period-label">Current Month</strong></p>
+              <h2 style="font-size: 1.25rem; font-weight: 700;" id="budgets-period-title">Monthly Budget Planner</h2>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">Plan spending limits and monitor 80% warning and 100% exceeded thresholds.</p>
             </div>
+            <button class="btn btn-primary btn-sm" data-action="open-set-budget" data-param="overall">🎯 Set Overall Budget</button>
           </div>
 
           <!-- Overall Budget Hero Card -->
-          <div class="card" id="budgets-overall-card" style="margin-bottom: 1.6rem;"></div>
+          <div id="budget-overall-hero-card" style="margin-bottom: 1.5rem;"></div>
 
           <!-- Category Budgets Grid -->
-          <h4 style="margin-bottom: 0.85rem;">Category-Wise Budgets</h4>
-          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem;" id="category-budgets-grid"></div>
+          <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 1rem;">Category Budgets</h3>
+          <div id="category-budgets-grid" class="budgets-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem;"></div>
         </section>
 
         <!-- ==============================================
              5. ANALYTICS VIEW
              ============================================== -->
         <section class="app-view" id="view-analytics">
-          <div class="analytics-filter-toolbar">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
             <div>
-              <h3>Spending Analytics & Insights</h3>
-              <p style="font-size: 0.82rem;">Examine your financial flow across time and categories</p>
+              <h2 style="font-size: 1.25rem; font-weight: 700;">Spending Analytics & Insights</h2>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">Deep financial breakdown, patterns and smart budget guidance.</p>
             </div>
-            <div>
-              <select id="analytics-period-select" class="filter-select" onchange="window.ExpensiaApp.navigateTo('analytics')">
-                <option value="this_month">This Month</option>
-                <option value="last_month">Last Month</option>
-                <option value="last_3_months">Last 3 Months</option>
-                <option value="this_year">This Year</option>
-                <option value="all_time">All Time</option>
-              </select>
-            </div>
+            <select id="analytics-period-select" class="form-control" style="width: auto;"></select>
           </div>
 
-          <!-- Analytics Top Stats -->
-          <div class="analytics-stats-grid">
-            <div class="analytics-stat-card">
-              <span class="analytics-stat-label">Total Spend</span>
-              <span class="analytics-stat-value" id="analytics-total-spend">₹0.00</span>
-              <span class="analytics-stat-sub">In selected period</span>
-            </div>
-            <div class="analytics-stat-card">
-              <span class="analytics-stat-label">Daily Average</span>
-              <span class="analytics-stat-value" id="analytics-daily-avg">₹0.00</span>
-              <span class="analytics-stat-sub">Per active day</span>
-            </div>
-            <div class="analytics-stat-card">
-              <span class="analytics-stat-label">Highest Spending Day</span>
-              <span class="analytics-stat-value" id="analytics-highest-day" style="font-size: 1.15rem;">—</span>
-              <span class="analytics-stat-sub">Peak expenditure</span>
-            </div>
-            <div class="analytics-stat-card">
-              <span class="analytics-stat-label">Top Category</span>
-              <span class="analytics-stat-value" id="analytics-top-cat" style="font-size: 1.2rem;">—</span>
-              <span class="analytics-stat-sub">Highest distribution</span>
-            </div>
-          </div>
-
-          <!-- Charts Grid -->
-          <div class="analytics-grid-two">
-            <div class="card chart-card">
-              <div class="card-header">
-                <div>
-                  <h3 class="card-title">Spending Timeline</h3>
-                  <p class="card-subtitle">Expenditure over time in selected period</p>
-                </div>
+          <!-- Hero Metrics Bar -->
+          <div class="card" style="margin-bottom: 1.5rem; background: var(--brand-gradient); color: #FFFFFF;">
+            <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1.5rem; text-align: center;">
+              <div>
+                <div style="font-size: 0.82rem; opacity: 0.9; text-transform: uppercase; font-weight: 600;">Period Total Spending</div>
+                <div id="analytics-total-val" class="tabular-nums" style="font-size: 2rem; font-weight: 800; margin-top: 0.25rem;">₹0.00</div>
               </div>
-              <div class="chart-container-box">
-                <canvas id="analytics-trend-chart" class="chart-canvas-wrapper"></canvas>
-              </div>
-            </div>
-
-            <div class="card chart-card">
-              <div class="card-header">
-                <div>
-                  <h3 class="card-title">Category Distribution</h3>
-                  <p class="card-subtitle">Spending share by expense type</p>
-                </div>
-              </div>
-              <div class="chart-container-box">
-                <canvas id="analytics-category-chart" class="chart-canvas-wrapper"></canvas>
+              <div style="border-left: 1px solid rgba(255,255,255,0.2); padding-left: 1.5rem;">
+                <div style="font-size: 0.82rem; opacity: 0.9; text-transform: uppercase; font-weight: 600;">Daily Average Spend</div>
+                <div id="analytics-avg-val" class="tabular-nums" style="font-size: 2rem; font-weight: 800; margin-top: 0.25rem;">₹0.00</div>
               </div>
             </div>
           </div>
 
-          <!-- Category Bars & Payment Breakdown -->
-          <div class="analytics-grid-two">
+          <!-- Analytics Content Grid -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+            <!-- Plain-Language Insights -->
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">Category Ranking & Share</h3>
+                <h3 class="card-title">Smart Financial Insights</h3>
               </div>
-              <div class="category-breakdown-list" id="analytics-category-bars"></div>
+              <div id="analytics-insights-list" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
             </div>
 
+            <!-- Top 5 Expenses -->
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">Payment Method Analysis</h3>
+                <h3 class="card-title">Top 5 Largest Expenses</h3>
               </div>
-              <div class="payment-methods-grid" id="analytics-payment-methods"></div>
+              <div id="analytics-top5-box"></div>
+            </div>
+
+            <!-- Category Share Breakdown -->
+            <div class="card" style="grid-column: 1 / -1;">
+              <div class="card-header">
+                <h3 class="card-title">Spending by Category</h3>
+              </div>
+              <div id="analytics-cat-bars" style="display: flex; flex-direction: column; gap: 0.85rem;"></div>
             </div>
           </div>
         </section>
@@ -533,68 +537,33 @@
              6. CALENDAR VIEW
              ============================================== -->
         <section class="app-view" id="view-calendar">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; flex-wrap: wrap; gap: 0.8rem;">
-            <div>
-              <h3 id="calendar-month-title">Calendar</h3>
-              <p style="font-size: 0.82rem;">Click any date to see transactions or add a new entry</p>
+          <div class="card">
+            <div class="card-header" style="border-bottom: 1px solid var(--border-light); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+              <div style="display: flex; align-items: center; gap: 1rem;">
+                <button class="btn btn-secondary btn-sm" data-action="calendar-prev" aria-label="Previous Month">◀</button>
+                <h3 id="calendar-view-month-label" style="font-size: 1.2rem; font-weight: 700; margin: 0; min-width: 170px; text-align: center;"></h3>
+                <button class="btn btn-secondary btn-sm" data-action="calendar-next" aria-label="Next Month">▶</button>
+                <button class="btn btn-ghost btn-sm" data-action="calendar-today">Today</button>
+              </div>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">Click any active date to view or add expenses</span>
             </div>
-            <div style="display: flex; align-items: center; gap: 0.5rem;">
-              <button class="btn btn-secondary btn-sm" id="calendar-prev-btn">&larr; Previous</button>
-              <button class="btn btn-secondary btn-sm" id="calendar-today-btn">Today</button>
-              <button class="btn btn-secondary btn-sm" id="calendar-next-btn">Next &rarr;</button>
-            </div>
-          </div>
 
-          <div class="card" style="padding: 1.2rem;" id="calendar-grid"></div>
+            <div id="calendar-grid-box"></div>
+          </div>
         </section>
 
         <!-- ==============================================
              7. HISTORY VIEW
              ============================================== -->
         <section class="app-view" id="view-history">
-          <div class="invoice-subnav">
-            <button class="invoice-subnav-btn active" id="history-tab-expenses">All Expense Transactions</button>
-            <button class="invoice-subnav-btn" id="history-tab-invoices">All Generated Invoices & Statements</button>
-          </div>
-
-          <div id="history-expenses-list">
-            <div class="card" style="padding: 0; overflow: hidden;">
-              <div class="table-responsive">
-                <table class="app-table">
-                  <thead>
-                    <tr>
-                      <th style="width: 50px;">#</th>
-                      <th>Date</th>
-                      <th>Title</th>
-                      <th>Category</th>
-                      <th>Amount</th>
-                      <th style="text-align: right;">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody id="history-expenses-tbody"></tbody>
-                </table>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Activity Audit Trail</h3>
+                <p class="card-subtitle">Comprehensive timestamped history of additions, modifications, and deletions</p>
               </div>
             </div>
-          </div>
-
-          <div id="history-invoices-list" style="display: none;">
-            <div class="card" style="padding: 0; overflow: hidden;">
-              <div class="table-responsive">
-                <table class="app-table">
-                  <thead>
-                    <tr>
-                      <th>Document #</th>
-                      <th>Type</th>
-                      <th>Party Name</th>
-                      <th>Date</th>
-                      <th>Grand Total</th>
-                      <th style="text-align: right;">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody id="history-invoices-tbody"></tbody>
-                </table>
-              </div>
-            </div>
+            <div id="history-activity-list"></div>
           </div>
         </section>
 
@@ -602,44 +571,62 @@
              8. REPORTS & EXPORT VIEW
              ============================================== -->
         <section class="app-view" id="view-reports">
-          <div style="margin-bottom: 1.4rem;">
-            <h3>Reports & Data Export</h3>
-            <p style="font-size: 0.82rem;">Export your financial data in open and industry standard formats</p>
-          </div>
-
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.4rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
             <!-- CSV Export Card -->
             <div class="card">
               <div class="card-header">
                 <h3 class="card-title">CSV Data Export</h3>
               </div>
-              <p style="font-size: 0.85rem; margin-bottom: 1.2rem;">Export raw tabular data for spreadsheets, databases, and custom accounting tools.</p>
-              <div style="display: flex; flex-direction: column; gap: 0.6rem;">
-                <button class="btn btn-secondary" onclick="window.ExpensiaApp.exportExpensesCSV()">📥 Export All Expenses (CSV)</button>
-                <button class="btn btn-secondary" onclick="window.ExpensiaApp.exportInvoicesCSV()">📥 Export All Invoices (CSV)</button>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+                Export raw tabular expense or invoice records in standard comma-separated format.
+              </p>
+              <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <button class="btn btn-secondary" data-action="export-expenses-csv">📥 Export All Expenses (CSV)</button>
+                <button class="btn btn-secondary" data-action="export-invoices-csv">📥 Export All Invoices (CSV)</button>
               </div>
-              <div style="font-size: 0.75rem; color: var(--text-light); margin-top: 0.8rem;" id="report-expenses-count"></div>
-              <div style="font-size: 0.75rem; color: var(--text-light); margin-top: 0.2rem;" id="report-invoices-count"></div>
             </div>
 
-            <!-- Genuine Excel SpreadsheetML Card -->
+            <!-- Excel Export Card -->
             <div class="card">
               <div class="card-header">
                 <h3 class="card-title">Microsoft Excel (.xls)</h3>
               </div>
-              <p style="font-size: 0.85rem; margin-bottom: 1.2rem;">Genuine Excel-compatible XML Spreadsheet format with numeric types and header styling.</p>
-              <button class="btn btn-primary" onclick="window.ExpensiaApp.exportExpensesExcel()">📊 Export to Excel (.xls)</button>
-              <div style="font-size: 0.75rem; color: var(--text-light); margin-top: 0.8rem;">Opens seamlessly in Microsoft Excel, Apple Numbers, and LibreOffice.</div>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+                Export genuine SpreadsheetML formatted workbook with structured columns, currency formatting, and metadata.
+              </p>
+              <button class="btn btn-primary" data-action="export-expenses-excel">📊 Export to Excel (.xls)</button>
             </div>
 
-            <!-- Complete JSON Backup Card -->
+            <!-- Full JSON Backup & Restore -->
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">Complete JSON Backup</h3>
+                <h3 class="card-title">Full Application Backup</h3>
               </div>
-              <p style="font-size: 0.85rem; margin-bottom: 1.2rem;">Full application backup including expenses, invoices, budgets, and settings.</p>
-              <button class="btn btn-dark" onclick="window.ExpensiaApp.createBackup()">💾 Download JSON Backup</button>
-              <div style="font-size: 0.75rem; color: var(--text-light); margin-top: 0.8rem;">Maintain regular local backups to protect your records.</div>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+                Export or restore a complete JSON snapshot containing expenses, invoices, budgets, and settings.
+              </p>
+              <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <button class="btn btn-dark" data-action="create-backup">💾 Export Full JSON Backup</button>
+                <button class="btn btn-secondary" data-action="trigger-restore-click">📂 Restore from Backup File</button>
+                <input type="file" id="restore-file-input" accept=".json" style="display: none;"/>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dataset Statistics Summary -->
+          <div class="card" style="margin-top: 1.5rem;">
+            <div class="card-header">
+              <h3 class="card-title">Stored Records Summary</h3>
+            </div>
+            <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+              <div>
+                <span style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Expenses Stored</span>
+                <div id="report-exp-count" style="font-size: 1.5rem; font-weight: 700; color: var(--text-main);">0</div>
+              </div>
+              <div>
+                <span style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Invoices Stored</span>
+                <div id="report-inv-count" style="font-size: 1.5rem; font-weight: 700; color: var(--text-main);">0</div>
+              </div>
             </div>
           </div>
         </section>
@@ -648,91 +635,84 @@
              9. SETTINGS VIEW
              ============================================== -->
         <section class="app-view" id="view-settings">
-          <div style="margin-bottom: 1.4rem;">
-            <h3>Application Settings</h3>
-            <p style="font-size: 0.82rem;">Customize your preferences, business identity, and local storage</p>
-          </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
             <!-- General Settings -->
             <div class="card">
               <div class="card-header">
                 <h3 class="card-title">General Preferences</h3>
               </div>
-              <div class="form-group">
-                <label class="form-label" for="settings-user-name">Your Display Name</label>
-                <input type="text" id="settings-user-name" class="form-control" placeholder="e.g. Hemchandra"/>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="settings-theme-select">Theme Appearance</label>
+              <form id="general-settings-form">
+                <div class="form-group" style="margin-bottom: 1rem;">
+                  <label class="form-label" for="settings-user-name">Your Display Name</label>
+                  <input type="text" id="settings-user-name" class="form-control" placeholder="e.g. Hemchandra"/>
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                  <label class="form-label" for="settings-theme-select">Interface Theme</label>
                   <select id="settings-theme-select" class="form-control">
-                    <option value="system">System Default</option>
+                    <option value="system">System Preference (Auto)</option>
                     <option value="light">Light Theme</option>
                     <option value="dark">Dark Theme</option>
                   </select>
                 </div>
-                <div class="form-group">
-                  <label class="form-label" for="settings-first-day-select">First Day of Week</label>
-                  <select id="settings-first-day-select" class="form-control">
-                    <option value="1">Monday</option>
+                <div class="form-group" style="margin-bottom: 1.25rem;">
+                  <label class="form-label" for="settings-first-day">Calendar First Day of Week</label>
+                  <select id="settings-first-day" class="form-control">
                     <option value="0">Sunday</option>
+                    <option value="1">Monday</option>
                   </select>
                 </div>
-              </div>
-              <div style="margin-top: 1rem;">
-                <button class="btn btn-primary btn-sm" onclick="window.ExpensiaApp.saveGeneralSettings()">Save General Preferences</button>
-              </div>
+                <button type="submit" class="btn btn-primary btn-sm">Save Preferences</button>
+              </form>
             </div>
 
-            <!-- Business Details -->
+            <!-- Business & Invoice Defaults -->
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">Business & Invoicing Identity</h3>
+                <h3 class="card-title">Business & Billing Info</h3>
               </div>
-              <div class="form-group">
-                <label class="form-label" for="settings-biz-name">Business / Company Name</label>
-                <input type="text" id="settings-biz-name" class="form-control" placeholder="Your Business Name"/>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="settings-biz-address">Business Address</label>
-                <input type="text" id="settings-biz-address" class="form-control" placeholder="Street, City, State, PIN"/>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="settings-biz-email">Contact Email</label>
-                  <input type="email" id="settings-biz-email" class="form-control" placeholder="billing@yourbiz.com"/>
+              <form id="business-settings-form">
+                <div class="form-group" style="margin-bottom: 0.75rem;">
+                  <label class="form-label" for="settings-biz-name">Business / Issuer Name</label>
+                  <input type="text" id="settings-biz-name" class="form-control" placeholder="Company or Freelancer Name"/>
                 </div>
-                <div class="form-group">
-                  <label class="form-label" for="settings-biz-phone">Phone Number</label>
-                  <input type="text" id="settings-biz-phone" class="form-control" placeholder="+91 98765 43210"/>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem;">
+                  <div class="form-group">
+                    <label class="form-label" for="settings-biz-gst">GSTIN / Tax ID</label>
+                    <input type="text" id="settings-biz-gst" class="form-control" placeholder="e.g. 29ABCDE1234F1Z5"/>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="settings-inv-pfx">Invoice Prefix</label>
+                    <input type="text" id="settings-inv-pfx" class="form-control" placeholder="EXP-"/>
+                  </div>
                 </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="settings-biz-gst">GSTIN / Tax ID</label>
-                  <input type="text" id="settings-biz-gst" class="form-control" placeholder="e.g. 29ABCDE1234F1Z5"/>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem;">
+                  <div class="form-group">
+                    <label class="form-label" for="settings-biz-email">Business Email</label>
+                    <input type="email" id="settings-biz-email" class="form-control" placeholder="billing@domain.com"/>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="settings-biz-phone">Business Phone</label>
+                    <input type="tel" id="settings-biz-phone" class="form-control" placeholder="+91 98765 43210"/>
+                  </div>
                 </div>
-                <div class="form-group">
-                  <label class="form-label" for="settings-inv-prefix">Invoice Prefix</label>
-                  <input type="text" id="settings-inv-prefix" class="form-control" placeholder="INV" style="text-transform: uppercase;"/>
+                <div class="form-group" style="margin-bottom: 0.75rem;">
+                  <label class="form-label" for="settings-biz-addr">Business Address</label>
+                  <textarea id="settings-biz-addr" class="form-control" rows="2" placeholder="Full registered address"></textarea>
                 </div>
-                <div class="form-group">
-                  <label class="form-label" for="settings-inv-tax">Default Tax Rate (%)</label>
-                  <input type="number" id="settings-inv-tax" class="form-control" value="18" min="0" max="100"/>
+                <div class="form-group" style="margin-bottom: 0.75rem;">
+                  <label class="form-label" for="settings-inv-tax">Default GST / Tax Rate (%)</label>
+                  <input type="number" id="settings-inv-tax" class="form-control" min="0" max="100" step="0.5" placeholder="18"/>
                 </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="settings-inv-terms">Default Payment Terms</label>
-                <input type="text" id="settings-inv-terms" class="form-control" placeholder="Payment due within 15 days of invoice date."/>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="settings-inv-notes">Default Invoice Notes</label>
-                <input type="text" id="settings-inv-notes" class="form-control" placeholder="Thank you for your business!"/>
-              </div>
-              <div style="margin-top: 1rem;">
-                <button class="btn btn-primary btn-sm" onclick="window.ExpensiaApp.saveBusinessSettings()">Save Business Settings</button>
-              </div>
+                <div class="form-group" style="margin-bottom: 0.75rem;">
+                  <label class="form-label" for="settings-inv-terms">Default Terms & Conditions</label>
+                  <textarea id="settings-inv-terms" class="form-control" rows="2" placeholder="Payment due within 15 days"></textarea>
+                </div>
+                <div class="form-group" style="margin-bottom: 1.25rem;">
+                  <label class="form-label" for="settings-inv-notes">Default Invoice Notes / Bank Details</label>
+                  <textarea id="settings-inv-notes" class="form-control" rows="2" placeholder="Bank: HDFC Bank | A/C: 123456789 | IFSC: HDFC0001234"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Save Business Details</button>
+              </form>
             </div>
 
             <!-- Categories Management -->
@@ -740,34 +720,23 @@
               <div class="card-header">
                 <div>
                   <h3 class="card-title">Expense Categories</h3>
-                  <p class="card-subtitle">Manage default and custom categories</p>
+                  <p class="card-subtitle">Manage standard and custom categories</p>
                 </div>
-                <button class="btn btn-secondary btn-sm" onclick="window.ExpensiaApp.addCustomCategory()">➕ Add Category</button>
+                <button class="btn btn-secondary btn-sm" data-action="add-custom-category">➕ Add Category</button>
               </div>
-              <div id="settings-categories-list" style="max-height: 260px; overflow-y: auto;"></div>
+              <div id="settings-cat-list" style="display: flex; flex-direction: column; gap: 0.5rem; max-height: 280px; overflow-y: auto;"></div>
             </div>
 
-            <!-- Data Management & Privacy -->
+            <!-- Storage Health & Data Maintenance -->
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">Data Storage & Safety</h3>
+                <h3 class="card-title">Storage & Data Maintenance</h3>
               </div>
-              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.8rem;">
-                Expensia runs 100% inside your local browser. All records are safely kept in IndexedDB and never uploaded to any remote server or cloud database.
-              </p>
-              <div id="settings-storage-meter" style="font-size: 0.8rem; font-weight: 600; color: var(--accent-600); margin-bottom: 1.2rem;">
-                Storage estimate loading...
-              </div>
-
-              <div style="display: flex; flex-direction: column; gap: 0.6rem;">
-                <button class="btn btn-secondary" onclick="window.ExpensiaApp.createBackup()">💾 Export Full JSON Backup</button>
-                <label class="btn btn-secondary" style="margin: 0; cursor: pointer;">
-                  📂 Restore from JSON Backup
-                  <input type="file" id="settings-restore-file-input" accept=".json" style="display: none;" onchange="window.ExpensiaApp.handleRestoreFile(this)"/>
-                </label>
-                <button class="btn btn-outline-primary" onclick="window.ExpensiaApp.loadDemoData()">✨ Load Sample Demo Data</button>
-                <button class="btn btn-secondary" onclick="window.ExpensiaApp.clearDemoData()">🧹 Clear Demo Data Only</button>
-                <button class="btn btn-outline-danger" onclick="window.ExpensiaApp.clearAllData()">⚠️ Clear All Application Data</button>
+              <div id="settings-storage-meter" style="margin-bottom: 1.25rem;"></div>
+              <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <button class="btn btn-secondary btn-sm" data-action="load-demo-data">✨ Load Sample Demo Data</button>
+                <button class="btn btn-outline-warning btn-sm" data-action="clear-demo-data">🧹 Clear Demo Data Only</button>
+                <button class="btn btn-outline-danger btn-sm" data-action="reset-all-data">⚠️ Reset All Application Data</button>
               </div>
             </div>
           </div>
@@ -775,351 +744,386 @@
 
       </main>
 
-      <!-- Application Footer -->
+      <!-- App Footer -->
       <footer class="app-footer">
-        &copy; <span id="current-year-display"></span> <strong>Expensia</strong>. All Rights Reserved. Designed & Developed by <strong>Hemchandra</strong>.
+        <p>&copy; <span id="footer-year">2026</span> <strong>Expensia</strong>. All Rights Reserved. Designed &amp; Developed by <strong>Hemchandra</strong>.</p>
       </footer>
     </div>
   </div>
 
   <!-- ==============================================
+       SLIDE-OVER DRAWER FOR EXPENSES (ADD / EDIT)
+       ============================================== -->
+  <div class="drawer-backdrop" id="expense-drawer-backdrop" data-action="close-drawer"></div>
+  <aside class="slide-drawer" id="expense-slide-drawer" aria-label="Expense Form Drawer">
+    <div class="drawer-header">
+      <h3 class="drawer-title" id="drawer-title">Add New Expense</h3>
+      <button class="modal-close" data-action="close-drawer" aria-label="Close drawer">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <form id="expense-drawer-form">
+        <input type="hidden" id="drawer-expense-id"/>
+
+        <div class="form-group">
+          <label class="form-label" for="drawer-expense-amount">Amount (₹) <span class="req">*</span></label>
+          <input type="number" id="drawer-expense-amount" class="form-control" step="0.01" min="0.01" required placeholder="0.00"/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="drawer-expense-date">Transaction Date <span class="req">*</span></label>
+          <input type="date" id="drawer-expense-date" class="form-control" required/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="drawer-expense-title">Expense Title <span class="req">*</span></label>
+          <input type="text" id="drawer-expense-title" class="form-control" required placeholder="e.g. Groceries at Nature's Basket"/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="drawer-expense-cat">Category <span class="req">*</span></label>
+          <select id="drawer-expense-cat" class="form-control" required></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="drawer-expense-pay">Payment Method <span class="req">*</span></label>
+          <select id="drawer-expense-pay" class="form-control" required>
+            <option value="UPI">UPI (Google Pay, PhonePe, Paytm)</option>
+            <option value="Net Banking">Net Banking</option>
+            <option value="Credit Card">Credit Card</option>
+            <option value="Debit Card">Debit Card</option>
+            <option value="Cash">Cash</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="drawer-expense-desc">Description</label>
+          <input type="text" id="drawer-expense-desc" class="form-control" placeholder="Optional details or items"/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="drawer-expense-ref">Reference # / Bill No</label>
+          <input type="text" id="drawer-expense-ref" class="form-control" placeholder="e.g. UPI Ref / Bill #"/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="drawer-expense-notes">Notes</label>
+          <textarea id="drawer-expense-notes" class="form-control" rows="2" placeholder="Additional remarks"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-check-label" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+            <input type="checkbox" id="drawer-expense-reimbursable" class="form-checkbox"/>
+            <span>Reimbursable expense</span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="drawer-expense-receipt">Receipt Attachment (Image or PDF, max 5 MB)</label>
+          <input type="file" id="drawer-expense-receipt" class="form-control" accept="image/png,image/jpeg,image/webp,application/pdf"/>
+        </div>
+
+        <div class="drawer-footer" style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-light);">
+          <button type="button" class="btn btn-secondary" data-action="close-drawer">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Expense</button>
+        </div>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ==============================================
        MODALS
        ============================================== -->
 
-  <!-- Modal: Add / Edit Expense -->
-  <div class="modal-backdrop" id="modal-expense-form">
+  <!-- Modal: Expense Details -->
+  <div class="modal-backdrop" id="expense-details-modal">
     <div class="modal-dialog">
       <div class="modal-header">
-        <h3 id="modal-expense-title">Add New Expense</h3>
-        <button class="modal-close" onclick="window.ExpensiaApp.closeModal('modal-expense-form')">&times;</button>
-      </div>
-      <div class="modal-body">
-        <input type="hidden" id="expense-form-id"/>
-        <div class="form-group">
-          <label class="form-label" for="expense-form-title">Expense Title <span class="req">*</span></label>
-          <input type="text" id="expense-form-title" class="form-control" placeholder="e.g. Groceries, Electricity bill, Dinner" required/>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label" for="expense-form-amount">Amount (₹) <span class="req">*</span></label>
-            <input type="number" id="expense-form-amount" class="form-control" placeholder="0.00" min="0.01" step="0.01" required/>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="expense-form-date">Transaction Date <span class="req">*</span></label>
-            <input type="date" id="expense-form-date" class="form-control" required/>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label" for="expense-form-category">Category <span class="req">*</span></label>
-            <select id="expense-form-category" class="form-control"></select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="expense-form-payment">Payment Method</label>
-            <select id="expense-form-payment" class="form-control">
-              <option value="Cash">Cash</option>
-              <option value="UPI">UPI</option>
-              <option value="Credit Card">Credit Card</option>
-              <option value="Debit Card">Debit Card</option>
-              <option value="Net Banking">Net Banking</option>
-              <option value="Bank Transfer">Bank Transfer</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="expense-form-desc">Detailed Description</label>
-          <input type="text" id="expense-form-desc" class="form-control" placeholder="Optional details or vendor name"/>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label" for="expense-form-ref">Reference / Transaction ID</label>
-            <input type="text" id="expense-form-ref" class="form-control" placeholder="UPI ref, check # or bill no."/>
-          </div>
-          <div class="form-group" style="justify-content: center;">
-            <label class="form-label" style="cursor: pointer; margin-top: 1.2rem;">
-              <input type="checkbox" id="expense-form-reimbursable" style="accent-color: var(--accent-600); margin-right: 0.4rem;"/>
-              Reimbursable Expense
-            </label>
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="expense-form-receipt">Optional Receipt Attachment (Image or PDF, max 5MB)</label>
-          <input type="file" id="expense-form-receipt" class="form-control" accept="image/png,image/jpeg,image/webp,application/pdf"/>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="expense-form-notes">Notes</label>
-          <textarea id="expense-form-notes" class="form-control" placeholder="Additional notes or comments"></textarea>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" onclick="window.ExpensiaApp.closeModal('modal-expense-form')">Cancel</button>
-        <button class="btn btn-primary" onclick="window.ExpensiaApp.saveExpenseFromForm()">Save Expense</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal: View Expense Details -->
-  <div class="modal-backdrop" id="modal-expense-details">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <h3>Expense Details</h3>
-        <button class="modal-close" onclick="window.ExpensiaApp.closeModal('modal-expense-details')">&times;</button>
+        <h3 class="modal-title">Expense Details</h3>
+        <button class="modal-close" data-action="close-modal" aria-label="Close dialog">&times;</button>
       </div>
       <div class="modal-body" id="expense-details-body"></div>
       <div class="modal-footer">
-        <button class="btn btn-secondary" onclick="window.ExpensiaApp.closeModal('modal-expense-details')">Close</button>
+        <button class="btn btn-secondary" data-action="close-modal">Close</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal: Create / Edit Customer Invoice -->
-  <div class="modal-backdrop" id="modal-invoice-editor">
+  <!-- Modal: Customer Invoice Editor -->
+  <div class="modal-backdrop" id="invoice-editor-modal">
     <div class="modal-dialog modal-lg">
       <div class="modal-header">
-        <h3 id="invoice-editor-modal-title">Create Customer Invoice</h3>
-        <button class="modal-close" onclick="window.ExpensiaApp.closeModal('modal-invoice-editor')">&times;</button>
+        <h3 class="modal-title">Create / Edit Customer Invoice</h3>
+        <button class="modal-close" data-action="close-modal" aria-label="Close dialog">&times;</button>
       </div>
       <div class="modal-body">
-        <input type="hidden" id="inv-edit-id"/>
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label" for="inv-edit-number">Invoice Number <span class="req">*</span></label>
-            <input type="text" id="inv-edit-number" class="form-control" required/>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="inv-edit-status">Status</label>
-            <select id="inv-edit-status" class="form-control">
-              <option value="Draft">Draft</option>
-              <option value="Unpaid">Unpaid</option>
-              <option value="Paid">Paid</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="inv-edit-issue-date">Issue Date <span class="req">*</span></label>
-            <input type="date" id="inv-edit-issue-date" class="form-control" required/>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="inv-edit-due-date">Due Date <span class="req">*</span></label>
-            <input type="date" id="inv-edit-due-date" class="form-control" required/>
-          </div>
-        </div>
+        <form id="invoice-editor-form">
+          <input type="hidden" id="inv-id"/>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.8rem; margin-bottom: 1.2rem;">
-          <!-- Customer Info -->
-          <div style="background: var(--bg-surface); padding: 0.85rem; border-radius: var(--radius-sm);">
-            <div style="font-weight: 700; font-size: 0.84rem; margin-bottom: 0.5rem;">Customer Information</div>
+          <!-- Invoice Metadata -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 1rem;">
             <div class="form-group">
-              <input type="text" id="inv-edit-cust-name" class="form-control" placeholder="Customer / Company Name *" required/>
+              <label class="form-label" for="inv-number">Invoice Number <span class="req">*</span></label>
+              <input type="text" id="inv-number" class="form-control" required/>
             </div>
             <div class="form-group">
-              <input type="text" id="inv-edit-cust-address" class="form-control" placeholder="Customer Address"/>
-            </div>
-            <div class="form-row">
-              <input type="email" id="inv-edit-cust-email" class="form-control" placeholder="Customer Email"/>
-              <input type="text" id="inv-edit-cust-phone" class="form-control" placeholder="Customer Phone"/>
-            </div>
-          </div>
-
-          <!-- Business Info -->
-          <div style="background: var(--bg-surface); padding: 0.85rem; border-radius: var(--radius-sm);">
-            <div style="font-weight: 700; font-size: 0.84rem; margin-bottom: 0.5rem;">Your Business Info</div>
-            <div class="form-group">
-              <input type="text" id="inv-edit-biz-name" class="form-control" placeholder="Your Business Name"/>
+              <label class="form-label" for="inv-issue-date">Issue Date <span class="req">*</span></label>
+              <input type="date" id="inv-issue-date" class="form-control" required/>
             </div>
             <div class="form-group">
-              <input type="text" id="inv-edit-biz-address" class="form-control" placeholder="Your Business Address"/>
+              <label class="form-label" for="inv-due-date">Due Date <span class="req">*</span></label>
+              <input type="date" id="inv-due-date" class="form-control" required/>
             </div>
-            <div class="form-row">
-              <input type="text" id="inv-edit-biz-email" class="form-control" placeholder="Your Business Email"/>
-              <input type="text" id="inv-edit-biz-gst" class="form-control" placeholder="GSTIN / Tax ID"/>
-            </div>
-            <input type="hidden" id="inv-edit-biz-phone"/>
-          </div>
-        </div>
-
-        <!-- Dynamic Line Items -->
-        <div style="margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
-          <h4 style="font-size: 0.95rem;">Line Items</h4>
-          <button class="btn btn-secondary btn-sm" onclick="window.ExpensiaApp.addInvoiceLineItemRow()">➕ Add Row</button>
-        </div>
-
-        <div class="table-responsive">
-          <table class="line-items-table">
-            <thead>
-              <tr>
-                <th>Description</th>
-                <th style="width: 80px; text-align: right;">Qty</th>
-                <th style="width: 120px; text-align: right;">Unit Price (₹)</th>
-                <th style="width: 120px; text-align: right;">Total</th>
-                <th style="width: 45px; text-align: center;"></th>
-              </tr>
-            </thead>
-            <tbody id="inv-edit-items-tbody"></tbody>
-          </table>
-        </div>
-
-        <!-- Calculations & Adjustments -->
-        <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
-          <div style="width: 320px; display: flex; flex-direction: column; gap: 0.5rem;">
-            <div style="display: flex; justify-content: space-between; font-size: 0.88rem;">
-              <span>Subtotal:</span>
-              <span id="inv-edit-subtotal-display" style="font-weight: 600;">₹0.00</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem;">
-              <span>Discount (₹):</span>
-              <input type="number" id="inv-edit-discount" class="form-control" value="0" min="0" style="width: 110px; text-align: right;" oninput="window.ExpensiaApp.recalcInvoiceEditorTotals()"/>
-            </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem;">
-              <span>Tax / GST (%):</span>
-              <input type="number" id="inv-edit-tax-percent" class="form-control" value="18" min="0" max="100" style="width: 110px; text-align: right;" oninput="window.ExpensiaApp.recalcInvoiceEditorTotals()"/>
-            </div>
-            <div style="display: flex; justify-content: space-between; font-size: 0.88rem;">
-              <span>Tax Amount:</span>
-              <span id="inv-edit-tax-display" style="font-weight: 600;">₹0.00</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem;">
-              <span>Shipping / Fees (₹):</span>
-              <input type="number" id="inv-edit-shipping" class="form-control" value="0" min="0" style="width: 110px; text-align: right;" oninput="window.ExpensiaApp.recalcInvoiceEditorTotals()"/>
-            </div>
-            <div style="display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 800; border-top: 2px solid var(--border-color); padding-top: 0.5rem;">
-              <span>Grand Total:</span>
-              <span id="inv-edit-grand-display" style="color: var(--accent-600);">₹0.00</span>
-            </div>
-            <div style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.3;" id="inv-edit-words-display">
-              Zero Rupees Only
+            <div class="form-group">
+              <label class="form-label" for="inv-status">Status</label>
+              <select id="inv-status" class="form-control">
+                <option value="draft">Draft</option>
+                <option value="sent">Sent</option>
+                <option value="paid">Paid</option>
+                <option value="partially_paid">Partially Paid</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
             </div>
           </div>
-        </div>
 
-        <div class="form-row" style="margin-top: 1rem;">
-          <div class="form-group">
-            <label class="form-label" for="inv-edit-terms">Payment Terms</label>
-            <input type="text" id="inv-edit-terms" class="form-control" placeholder="Payment due within 15 days"/>
+          <!-- Issuer and Customer Columns -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+            <div style="background: var(--bg-surface); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-light);">
+              <h4 style="font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-main);">Seller / Issuer Information</h4>
+              <input type="text" id="inv-biz-name" class="form-control" placeholder="Business Name *" required style="margin-bottom: 0.5rem;"/>
+              <input type="text" id="inv-biz-gst" class="form-control" placeholder="GSTIN / PAN" style="margin-bottom: 0.5rem;"/>
+              <input type="email" id="inv-biz-email" class="form-control" placeholder="Email Address" style="margin-bottom: 0.5rem;"/>
+              <textarea id="inv-biz-addr" class="form-control" rows="2" placeholder="Full Address"></textarea>
+            </div>
+
+            <div style="background: var(--bg-surface); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-light);">
+              <h4 style="font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-main);">Client / Customer Details</h4>
+              <input type="text" id="inv-cust-name" class="form-control" placeholder="Client Name *" required style="margin-bottom: 0.5rem;"/>
+              <input type="email" id="inv-cust-email" class="form-control" placeholder="Client Email" style="margin-bottom: 0.5rem;"/>
+              <input type="tel" id="inv-cust-phone" class="form-control" placeholder="Client Phone" style="margin-bottom: 0.5rem;"/>
+              <textarea id="inv-cust-addr" class="form-control" rows="2" placeholder="Client Billing Address"></textarea>
+            </div>
           </div>
-          <div class="form-group">
-            <label class="form-label" for="inv-edit-notes">Notes / Bank Details</label>
-            <input type="text" id="inv-edit-notes" class="form-control" placeholder="Bank details, UPI ID or gratitude note"/>
+
+          <!-- Dynamic Line Items Table -->
+          <div style="margin-bottom: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <h4 style="font-size: 0.9rem; font-weight: 700;">Line Items</h4>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="add-invoice-line-item">➕ Add Item</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table" id="inv-line-items-table">
+                <thead>
+                  <tr>
+                    <th>Item Description</th>
+                    <th style="width: 100px;">Qty</th>
+                    <th style="width: 130px;" class="text-right">Unit Price (₹)</th>
+                    <th style="width: 130px;" class="text-right">Total (₹)</th>
+                    <th style="width: 50px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="inv-line-items-tbody"></tbody>
+              </table>
+            </div>
           </div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" onclick="window.ExpensiaApp.closeModal('modal-invoice-editor')">Cancel</button>
-        <button class="btn btn-primary" onclick="window.ExpensiaApp.saveCustomerInvoiceFromEditor()">Save Invoice</button>
+
+          <!-- Calculation Adjustments & Totals -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+            <div>
+              <div class="form-group" style="margin-bottom: 0.5rem;">
+                <label class="form-label" for="inv-discount">Discount (₹)</label>
+                <input type="number" id="inv-discount" class="form-control" min="0" step="0.01" value="0"/>
+              </div>
+              <div class="form-group" style="margin-bottom: 0.5rem;">
+                <label class="form-label" for="inv-tax-pct">Tax Rate (%)</label>
+                <input type="number" id="inv-tax-pct" class="form-control" min="0" max="100" step="0.5" value="18"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inv-shipping">Shipping / Handling (₹)</label>
+                <input type="number" id="inv-shipping" class="form-control" min="0" step="0.01" value="0"/>
+              </div>
+            </div>
+
+            <div style="background: var(--bg-surface); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-light); display: flex; flex-direction: column; justify-content: center; gap: 0.5rem;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.88rem;">
+                <span>Subtotal:</span>
+                <span id="inv-subtotal-disp" class="tabular-nums" style="font-weight: 600;">₹0.00</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.88rem;">
+                <span>Tax:</span>
+                <span id="inv-tax-disp" class="tabular-nums" style="font-weight: 600;">₹0.00</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 800; border-top: 1px solid var(--border-light); padding-top: 0.5rem;">
+                <span>Grand Total:</span>
+                <span id="inv-grand-disp" class="tabular-nums" style="color: var(--primary-500);">₹0.00</span>
+              </div>
+              <div id="inv-words-disp" style="font-size: 0.72rem; color: var(--text-muted); font-style: italic; text-align: right;"></div>
+            </div>
+          </div>
+
+          <!-- Terms & Notes -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+            <div class="form-group">
+              <label class="form-label" for="inv-terms">Terms & Conditions</label>
+              <textarea id="inv-terms" class="form-control" rows="2" placeholder="Payment due terms..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inv-notes">Payment Details / Notes</label>
+              <textarea id="inv-notes" class="form-control" rows="2" placeholder="Bank details, UPI ID..."></textarea>
+            </div>
+          </div>
+
+          <div class="modal-footer" style="padding: 0; border: none;">
+            <button type="button" class="btn btn-secondary" data-action="close-modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Invoice</button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
 
-  <!-- Modal: Invoice & Statement Full A4 Preview -->
-  <div class="modal-backdrop" id="modal-invoice-preview">
-    <div class="modal-dialog modal-lg">
-      <div class="modal-header no-print">
-        <h3>Document Preview</h3>
+  <!-- Modal: Invoice & Statement Preview (A4 Printable Sheet) -->
+  <div class="modal-backdrop" id="invoice-preview-modal">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-header">
+        <h3 class="modal-title">Document Preview</h3>
         <div style="display: flex; gap: 0.5rem; align-items: center;">
-          <button class="btn btn-primary btn-sm" onclick="window.ExpensiaApp.triggerPrint()">🖨️ Print / Save as PDF</button>
-          <button class="modal-close" onclick="window.ExpensiaApp.closeModal('modal-invoice-preview')">&times;</button>
+          <button class="btn btn-primary btn-sm" data-action="trigger-print">🖨️ Print / Save as PDF</button>
+          <button class="modal-close" data-action="close-modal" aria-label="Close dialog">&times;</button>
         </div>
       </div>
-      <div class="modal-body" id="invoice-preview-container" style="background: var(--bg-surface); padding: 1.5rem;"></div>
-      <div class="modal-footer no-print">
-        <button class="btn btn-secondary" onclick="window.ExpensiaApp.closeModal('modal-invoice-preview')">Close</button>
-        <button class="btn btn-primary" onclick="window.ExpensiaApp.triggerPrint()">🖨️ Print / Save as PDF</button>
+      <div class="modal-body" style="background: #E2E8F0; padding: 2rem; overflow-x: auto;">
+        <div id="invoice-preview-sheet" class="a4-document-sheet"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-action="close-modal">Close</button>
+        <button class="btn btn-primary" data-action="trigger-print">🖨️ Print / Save as PDF</button>
       </div>
     </div>
   </div>
 
   <!-- Modal: Record Payment -->
-  <div class="modal-backdrop" id="modal-record-payment">
+  <div class="modal-backdrop" id="payment-record-modal">
     <div class="modal-dialog modal-sm">
       <div class="modal-header">
-        <h3>Record Payment</h3>
-        <button class="modal-close" onclick="window.ExpensiaApp.closeModal('modal-record-payment')">&times;</button>
+        <h3 class="modal-title">Record Payment</h3>
+        <button class="modal-close" data-action="close-modal" aria-label="Close dialog">&times;</button>
       </div>
       <div class="modal-body">
-        <input type="hidden" id="payment-form-inv-id"/>
-        <div style="margin-bottom: 1rem;">
-          <div style="font-size: 0.8rem; color: var(--text-muted);">Invoice: <strong id="payment-form-inv-number" style="color: var(--text-main);"></strong></div>
-          <div style="font-size: 0.8rem; color: var(--text-muted);">Current Balance Due: <strong id="payment-form-balance" style="color: var(--danger);"></strong></div>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="payment-form-amount">Amount Paid (₹) <span class="req">*</span></label>
-          <input type="number" id="payment-form-amount" class="form-control" min="0.01" step="0.01" required/>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="payment-form-method">Payment Method</label>
-          <select id="payment-form-method" class="form-control">
-            <option value="UPI">UPI</option>
-            <option value="Net Banking">Net Banking</option>
-            <option value="Cash">Cash</option>
-            <option value="Credit Card">Credit Card</option>
-            <option value="Debit Card">Debit Card</option>
-            <option value="Bank Transfer">Bank Transfer</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="payment-form-date">Payment Date</label>
-          <input type="date" id="payment-form-date" class="form-control"/>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="payment-form-notes">Payment Notes / Ref</label>
-          <input type="text" id="payment-form-notes" class="form-control" placeholder="UPI transaction ID or notes"/>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" onclick="window.ExpensiaApp.closeModal('modal-record-payment')">Cancel</button>
-        <button class="btn btn-primary" onclick="window.ExpensiaApp.savePaymentFromModal()">Record Payment</button>
+        <form id="record-payment-form">
+          <input type="hidden" id="pay-inv-id"/>
+
+          <div style="background: var(--bg-surface); padding: 0.85rem; border-radius: var(--radius-sm); margin-bottom: 1rem; border: 1px solid var(--border-light);">
+            <div style="font-size: 0.82rem; color: var(--text-muted);">Invoice: <strong id="pay-inv-num-disp" style="color: var(--text-main);"></strong></div>
+            <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">Balance Due: <strong id="pay-balance-disp" class="tabular-nums" style="color: var(--danger-500);"></strong></div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0.75rem;">
+            <label class="form-label" for="pay-amount-inp">Payment Amount (₹) <span class="req">*</span></label>
+            <input type="number" id="pay-amount-inp" class="form-control" step="0.01" min="0.01" required/>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0.75rem;">
+            <label class="form-label" for="pay-method-sel">Payment Method <span class="req">*</span></label>
+            <select id="pay-method-sel" class="form-control" required>
+              <option value="UPI">UPI (Google Pay, PhonePe, Paytm)</option>
+              <option value="Net Banking">Net Banking</option>
+              <option value="Credit Card">Credit Card</option>
+              <option value="Debit Card">Debit Card</option>
+              <option value="Cash">Cash</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0.75rem;">
+            <label class="form-label" for="pay-date-inp">Payment Date <span class="req">*</span></label>
+            <input type="date" id="pay-date-inp" class="form-control" required/>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label class="form-label" for="pay-notes-inp">Payment Reference / Notes</label>
+            <input type="text" id="pay-notes-inp" class="form-control" placeholder="UPI Txn ID or Bank UTR"/>
+          </div>
+
+          <div class="modal-footer" style="padding: 0; border: none;">
+            <button type="button" class="btn btn-secondary" data-action="close-modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Payment</button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
 
   <!-- Modal: Set Budget -->
-  <div class="modal-backdrop" id="modal-budget-form">
+  <div class="modal-backdrop" id="budget-modal">
     <div class="modal-dialog modal-sm">
       <div class="modal-header">
-        <h3 id="budget-modal-title">Set Monthly Budget</h3>
-        <button class="modal-close" onclick="window.ExpensiaApp.closeModal('modal-budget-form')">&times;</button>
+        <h3 class="modal-title" id="budget-modal-title">Set Monthly Budget</h3>
+        <button class="modal-close" data-action="close-modal" aria-label="Close dialog">&times;</button>
       </div>
       <div class="modal-body">
-        <input type="hidden" id="budget-form-category"/>
-        <div class="form-group">
-          <label class="form-label" for="budget-form-amount">Monthly Budget Amount (₹) <span class="req">*</span></label>
-          <input type="number" id="budget-form-amount" class="form-control" placeholder="e.g. 50000" min="1" step="1" required/>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" onclick="window.ExpensiaApp.closeModal('modal-budget-form')">Cancel</button>
-        <button class="btn btn-primary" onclick="window.ExpensiaApp.saveBudgetFromModal()">Save Budget</button>
+        <form id="budget-modal-form">
+          <input type="hidden" id="budget-cat-inp"/>
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label class="form-label" for="budget-amt-inp">Monthly Limit (₹) <span class="req">*</span></label>
+            <input type="number" id="budget-amt-inp" class="form-control" min="1" step="1" required placeholder="e.g. 50000"/>
+          </div>
+          <div class="modal-footer" style="padding: 0; border: none;">
+            <button type="button" class="btn btn-secondary" data-action="close-modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Budget</button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
 
   <!-- Modal: Calendar Day Transactions Drilldown -->
-  <div class="modal-backdrop" id="modal-calendar-day">
+  <div class="modal-backdrop" id="calendar-day-modal">
     <div class="modal-dialog">
       <div class="modal-header">
-        <h3 id="calendar-day-modal-title">Day Transactions</h3>
-        <button class="modal-close" onclick="window.ExpensiaApp.closeModal('modal-calendar-day')">&times;</button>
+        <h3 class="modal-title" id="calendar-day-title">Day Transactions</h3>
+        <button class="modal-close" data-action="close-modal" aria-label="Close dialog">&times;</button>
       </div>
-      <div class="modal-body" id="calendar-day-modal-list"></div>
+      <div class="modal-body" id="calendar-day-list"></div>
       <div class="modal-footer">
-        <button class="btn btn-secondary" onclick="window.ExpensiaApp.closeModal('modal-calendar-day')">Close</button>
-        <button class="btn btn-primary" id="calendar-day-add-btn">➕ Add Expense on This Day</button>
+        <button class="btn btn-secondary" data-action="close-modal">Close</button>
+        <button class="btn btn-primary" id="calendar-day-add-trigger">➕ Add Expense on This Day</button>
       </div>
     </div>
   </div>
 
-  <!-- Application Scripts Loaded in Architectural Order -->
+  <!-- Persistent Toast Shelf -->
+  <div id="toast-shelf" class="toast-shelf" aria-live="polite"></div>
+
+  <!-- Accessible Confirmation Dialog -->
+  <div class="modal-backdrop" id="app-confirm-dialog" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title" id="confirm-dialog-title">Confirm Action</h3>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-dialog-msg" style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="confirm-dialog-cancel">Cancel</button>
+        <button class="btn btn-danger" id="confirm-dialog-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================================
+       APPLICATION SCRIPTS (Strict Architectural Order)
+       ============================================== -->
   <script src="assets/js/utils.js"></script>
   <script src="assets/js/database.js"></script>
   <script src="assets/js/storage.js"></script>
   <script src="assets/js/migration.js"></script>
   <script src="assets/js/validation.js"></script>
   <script src="assets/js/expenses.js"></script>
-  <script src="assets/js/charts.js"></script>
-  <script src="assets/js/dashboard.js"></script>
-  <script src="assets/js/invoices.js"></script>
   <script src="assets/js/budgets.js"></script>
+  <script src="assets/js/invoices.js"></script>
+  <script src="assets/js/charts.js"></script>
   <script src="assets/js/analytics.js"></script>
   <script src="assets/js/calendar.js"></script>
   <script src="assets/js/reports.js"></script>

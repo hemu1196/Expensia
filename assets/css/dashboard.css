@@ -1,29 +1,40 @@
 /**
- * Expensia - Dashboard Styles
- * Designed & Developed by Hemchandra.
+ * EXPENSIA - Dashboard Page Styles
  */
 
-.dashboard-toolbar {
+.dashboard-hero {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.8rem;
   flex-wrap: wrap;
   gap: 1rem;
 }
 
-.dashboard-period-selector {
+.dashboard-greeting-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.dashboard-controls {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  background: var(--bg-card);
-  padding: 0.35rem 0.6rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-color);
-  box-shadow: var(--shadow-sm);
+  flex-wrap: wrap;
 }
 
-.dashboard-period-selector select {
+.month-picker-wrap {
+  display: flex;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.6rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.month-picker-wrap select {
   border: none;
   background: transparent;
   font-size: 0.88rem;
@@ -31,82 +42,69 @@
   color: var(--text-main);
   outline: none;
   cursor: pointer;
-  padding: 0.2rem 0.4rem;
+  padding: 0.25rem;
 }
 
-.dashboard-quick-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-}
-
-/* Metric Cards Grid */
-.metric-cards-grid {
+/* 4 Metric Cards Grid */
+.stats-grid-4 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.2rem;
-  margin-bottom: 1.6rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.8rem;
 }
 
-.metric-card {
+.stat-card {
   background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  position: relative;
-  overflow: hidden;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.metric-card:hover {
+.stat-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
 
-.metric-card-top {
+.stat-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.75rem;
 }
 
-.metric-title {
-  font-size: 0.78rem;
+.stat-label {
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
-.metric-icon-wrap {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
+.stat-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.15rem;
+  background: var(--bg-surface);
+  color: var(--primary-500);
 }
 
-.metric-icon-wrap.green { background: var(--success-bg); color: var(--success); }
-.metric-icon-wrap.blue { background: var(--info-bg); color: var(--info); }
-.metric-icon-wrap.amber { background: var(--warning-bg); color: var(--warning); }
-.metric-icon-wrap.purple { background: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
-
-.metric-value {
-  font-size: 1.65rem;
+.stat-value {
+  font-size: 1.8rem;
   font-weight: 800;
+  letter-spacing: -0.02em;
   color: var(--text-main);
   line-height: 1.2;
-  margin-bottom: 0.35rem;
-  font-family: var(--font-family);
+  margin-bottom: 0.4rem;
 }
 
-.metric-comparison {
+.stat-change {
   display: flex;
   align-items: center;
   gap: 0.35rem;
@@ -114,135 +112,72 @@
   font-weight: 600;
 }
 
-.metric-comparison.up-bad { color: var(--danger); }
-.metric-comparison.down-good { color: var(--success); }
-.metric-comparison.neutral { color: var(--text-muted); }
+.stat-change.up-bad { color: var(--danger-500); }
+.stat-change.down-good { color: var(--success-500); }
+.stat-change.neutral { color: var(--text-muted); }
 
-/* Dashboard Visualizations Grid */
-.dashboard-charts-grid {
+/* Dashboard Charts Grid (2 columns: 6-month trend + donut) */
+.charts-grid-split {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  gap: 1.4rem;
-  margin-bottom: 1.6rem;
+  gap: 1.5rem;
+  margin-bottom: 1.8rem;
 }
 
-.chart-card {
-  display: flex;
-  flex-direction: column;
-}
-
-.chart-container-box {
-  position: relative;
-  min-height: 260px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.chart-canvas-wrapper {
+.canvas-box {
   width: 100%;
   height: 260px;
-}
-
-/* Dashboard Bottom Grid (Recent Tx & Budget Utilization) */
-.dashboard-split-grid {
-  display: grid;
-  grid-template-columns: 1.7fr 1.3fr;
-  gap: 1.4rem;
-}
-
-/* Budget Utilization Meter */
-.budget-meter-item {
-  margin-bottom: 1.2rem;
-}
-
-.budget-meter-item:last-child {
-  margin-bottom: 0;
-}
-
-.budget-meter-label-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.85rem;
-  margin-bottom: 0.4rem;
-}
-
-.budget-meter-title {
-  font-weight: 600;
-  color: var(--text-main);
-}
-
-.budget-meter-values {
-  color: var(--text-muted);
-  font-size: 0.8rem;
-}
-
-.budget-progress-track {
-  height: 8px;
-  background-color: var(--border-color);
-  border-radius: var(--radius-full);
-  overflow: hidden;
   position: relative;
 }
 
-.budget-progress-fill {
-  height: 100%;
-  border-radius: var(--radius-full);
-  transition: width 0.4s ease;
-  background: var(--accent-500);
+/* Split Grid: Recent Transactions & Budget Progress */
+.dashboard-split-2 {
+  display: grid;
+  grid-template-columns: 1.6fr 1.4fr;
+  gap: 1.5rem;
 }
 
-.budget-progress-fill.warning {
-  background: var(--warning);
-}
-
-.budget-progress-fill.danger {
-  background: var(--danger);
-}
-
-/* Recent Transactions List in Dashboard */
-.recent-tx-item {
+/* Recent Transactions */
+.recent-tx-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.8rem 0;
-  border-bottom: 1px solid var(--border-color);
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border-light);
   gap: 0.75rem;
 }
 
-.recent-tx-item:last-child {
+.recent-tx-row:last-child {
   border-bottom: none;
   padding-bottom: 0;
 }
 
-.recent-tx-left {
+.tx-main-info {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   min-width: 0;
 }
 
-.recent-tx-icon {
+.tx-category-icon {
   width: 38px;
   height: 38px;
-  border-radius: 8px;
-  background: var(--bg-surface);
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.1rem;
+  background: var(--bg-surface);
   flex-shrink: 0;
 }
 
-.recent-tx-info {
+.tx-text-wrap {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-.recent-tx-title {
+.tx-title {
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-main);
@@ -251,25 +186,58 @@
   text-overflow: ellipsis;
 }
 
-.recent-tx-meta {
+.tx-meta {
   font-size: 0.75rem;
   color: var(--text-muted);
 }
 
-.recent-tx-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  flex-shrink: 0;
-}
-
-.recent-tx-amount {
+.tx-amount {
   font-size: 0.95rem;
   font-weight: 700;
   color: var(--text-main);
+  text-align: right;
+  flex-shrink: 0;
 }
 
-.recent-tx-method {
-  font-size: 0.72rem;
-  color: var(--text-light);
+/* Budget Progress Rows */
+.budget-meter-row {
+  margin-bottom: 1.25rem;
 }
+
+.budget-meter-row:last-child {
+  margin-bottom: 0;
+}
+
+.budget-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  margin-bottom: 0.4rem;
+}
+
+.budget-name {
+  font-weight: 600;
+}
+
+.budget-amounts {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.budget-bar-track {
+  height: 8px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.budget-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--primary-500);
+  transition: width 0.4s ease;
+}
+
+.budget-bar-fill.warning { background: var(--warning-500); }
+.budget-bar-fill.danger { background: var(--danger-500); }

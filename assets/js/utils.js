@@ -1,19 +1,12 @@
 /**
- * Expensia - Core Utilities & Financial Helpers
- * Designed & Developed by Hemchandra.
+ * EXPENSIA - Core Utilities & Financial Helpers
+ * Namespace: window.Expensia.utils
  */
 
-(function (root, factory) {
-  if (typeof module === 'object' && module.exports) {
-    module.exports = factory(root);
-  } else {
-    root.ExpensiaUtils = factory(root);
-  }
-})(typeof self !== 'undefined' ? self : this, function (root) {
+(function (E) {
   'use strict';
-  root = root || (typeof window !== 'undefined' ? window : (typeof self !== 'undefined' ? self : globalThis));
 
-  // --- Financial & Currency Precision (Paise Math) ---
+  // --- Financial & Currency Precision (Integer Paise Arithmetic) ---
   function toPaise(val) {
     if (val === null || val === undefined || val === '') return 0;
     const num = typeof val === 'number' ? val : parseFloat(String(val).replace(/,/g, ''));
@@ -33,7 +26,6 @@
     const rupees = Math.floor(absPaise / 100);
     const remainderPaise = absPaise % 100;
 
-    // Indian numbering format: 3 digits from right, then groups of 2
     let rupeeStr = rupees.toString();
     let lastThree = rupeeStr.substring(rupeeStr.length - 3);
     const otherNumbers = rupeeStr.substring(0, rupeeStr.length - 3);
@@ -140,7 +132,7 @@
 
   function getDaysInMonth(year, monthIndex) {
     const y = parseInt(year, 10);
-    const m = parseInt(monthIndex, 10); // 0-based (0 = Jan, 1 = Feb, etc.)
+    const m = parseInt(monthIndex, 10); // 0-based
     return new Date(y, m + 1, 0).getDate();
   }
 
@@ -155,7 +147,8 @@
   ];
 
   function getMonthName(monthIndex, short = false) {
-    return short ? MONTH_SHORT_NAMES[monthIndex] : MONTH_NAMES[monthIndex];
+    const idx = ((monthIndex % 12) + 12) % 12;
+    return short ? MONTH_SHORT_NAMES[idx] : MONTH_NAMES[idx];
   }
 
   function getTodayISO() {
@@ -188,13 +181,12 @@
       .replace('MM', monthPad);
   }
 
-  function getFirstDayOfMonth(year, monthIndex, firstDayOfWeek = 0) {
+  function getFirstDayOfMonth(year, monthIndex, firstDayOfWeek = 1) {
     const firstDay = new Date(year, monthIndex, 1).getDay(); // 0 = Sun, 1 = Mon
-    // Adjust for firstDayOfWeek (0 = Sunday, 1 = Monday)
     return (firstDay - firstDayOfWeek + 7) % 7;
   }
 
-  // --- Security & Sanitation ---
+  // --- HTML Sanitation ---
   function escapeHTML(str) {
     if (str === null || str === undefined) return '';
     return String(str)
@@ -205,7 +197,7 @@
       .replace(/'/g, '&#39;');
   }
 
-  // --- Unique IDs ---
+  // --- Unique IDs & Sequential Numbers ---
   function generateId(prefix = 'exp') {
     const timestamp = Date.now().toString(36);
     const rand = Math.random().toString(36).substring(2, 8);
@@ -226,7 +218,7 @@
   }
 
   // --- Debounce ---
-  function debounce(fn, wait = 300) {
+  function debounce(fn, wait = 250) {
     let timeout;
     return function (...args) {
       clearTimeout(timeout);
@@ -237,47 +229,31 @@
   // --- Toast Notifications ---
   function showToast(message, type = 'info', duration = 3500) {
     if (typeof document === 'undefined') return;
-    let container = document.getElementById('toast-container');
-    if (!container) {
-      container = document.createElement('div');
-      container.id = 'toast-container';
-      container.className = 'toast-container';
-      document.body.appendChild(container);
+    let shelf = document.getElementById('toast-shelf');
+    if (!shelf) {
+      shelf = document.createElement('div');
+      shelf.id = 'toast-shelf';
+      shelf.className = 'toast-shelf';
+      document.body.appendChild(shelf);
     }
 
     const toast = document.createElement('div');
-    toast.className = `toast-item toast-${type}`;
-    
-    const icons = {
-      success: '✓',
-      error: '✕',
-      warning: '⚠',
-      info: 'ℹ'
-    };
-    
+    toast.className = `toast toast-${type}`;
+    toast.setAttribute('role', 'alert');
     toast.innerHTML = `
-      <span class="toast-icon">${icons[type] || 'ℹ'}</span>
-      <span class="toast-message">${escapeHTML(message)}</span>
-      <button class="toast-close" aria-label="Close">&times;</button>
+      <span class="toast-msg">${escapeHTML(message)}</span>
+      <button class="close-btn" aria-label="Close" style="color: inherit;">&times;</button>
     `;
 
-    const closeBtn = toast.querySelector('.toast-close');
-    closeBtn.addEventListener('click', () => {
-      toast.classList.add('toast-fadeout');
-      setTimeout(() => toast.remove(), 250);
-    });
-
-    container.appendChild(toast);
+    toast.querySelector('.close-btn').addEventListener('click', () => toast.remove());
+    shelf.appendChild(toast);
 
     setTimeout(() => {
-      if (toast.parentElement) {
-        toast.classList.add('toast-fadeout');
-        setTimeout(() => toast.remove(), 250);
-      }
+      if (toast.parentElement) toast.remove();
     }, duration);
   }
 
-  // --- Confirmation Modal Helper ---
+  // --- Confirm Dialog ---
   function confirmDialog(title, message, options = {}) {
     return new Promise((resolve) => {
       if (typeof document === 'undefined') {
@@ -291,17 +267,17 @@
       modal.id = 'expensia-confirm-modal';
       modal.className = 'modal-backdrop active';
       modal.innerHTML = `
-        <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+        <div class="modal-window modal-sm" role="dialog" aria-modal="true">
           <div class="modal-header">
-            <h3 id="confirm-modal-title">${escapeHTML(title || 'Confirm Action')}</h3>
-            <button class="modal-close" id="confirm-modal-close" aria-label="Close">&times;</button>
+            <h4>${escapeHTML(title || 'Confirm Action')}</h4>
+            <button class="close-btn" data-action="close-confirm">&times;</button>
           </div>
           <div class="modal-body">
-            <p class="confirm-message">${escapeHTML(message)}</p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">${escapeHTML(message)}</p>
           </div>
           <div class="modal-footer">
-            <button class="btn btn-secondary" id="confirm-modal-cancel">${escapeHTML(options.cancelText || 'Cancel')}</button>
-            <button class="btn ${options.isDanger ? 'btn-danger' : 'btn-primary'}" id="confirm-modal-proceed">${escapeHTML(options.confirmText || 'Confirm')}</button>
+            <button class="btn btn-secondary btn-sm" data-action="cancel-confirm">${escapeHTML(options.cancelText || 'Cancel')}</button>
+            <button class="btn ${options.isDanger ? 'btn-danger' : 'btn-primary'} btn-sm" data-action="proceed-confirm">${escapeHTML(options.confirmText || 'Confirm')}</button>
           </div>
         </div>
       `;
@@ -310,20 +286,24 @@
 
       const cleanup = (result) => {
         modal.classList.remove('active');
-        setTimeout(() => modal.remove(), 200);
+        setTimeout(() => modal.remove(), 150);
         resolve(result);
       };
 
-      modal.querySelector('#confirm-modal-close').addEventListener('click', () => cleanup(false));
-      modal.querySelector('#confirm-modal-cancel').addEventListener('click', () => cleanup(false));
-      modal.querySelector('#confirm-modal-proceed').addEventListener('click', () => cleanup(true));
       modal.addEventListener('click', (e) => {
-        if (e.target === modal) cleanup(false);
+        const actionBtn = e.target.closest('[data-action]');
+        if (actionBtn) {
+          const act = actionBtn.getAttribute('data-action');
+          if (act === 'proceed-confirm') cleanup(true);
+          else cleanup(false);
+        } else if (e.target === modal) {
+          cleanup(false);
+        }
       });
     });
   }
 
-  return {
+  const utils = {
     toPaise,
     fromPaise,
     formatINR,
@@ -344,4 +324,10 @@
     MONTH_NAMES,
     MONTH_SHORT_NAMES
   };
-});
+
+  E.utils = utils;
+  if (typeof module !== 'undefined' && module.exports) {
+    Object.assign(module.exports, utils);
+    module.exports.utils = utils;
+  }
+})(typeof window !== 'undefined' ? (window.Expensia = window.Expensia || {}) : (module.exports = {}));

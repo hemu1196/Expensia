@@ -1,18 +1,10 @@
 /**
- * Expensia - Reports & Data Export Module
- * CSV Export, Genuine Excel SpreadsheetML Export & Printable Reports
- * Designed & Developed by Hemchandra.
+ * EXPENSIA - Reports & Data Export Module (CSV & Genuine Excel SpreadsheetML)
+ * Namespace: window.Expensia.reports
  */
 
-(function (root, factory) {
-  if (typeof module === 'object' && module.exports) {
-    module.exports = factory(root);
-  } else {
-    root.ExpensiaReports = factory(root);
-  }
-})(typeof self !== 'undefined' ? self : this, function (root) {
+(function (E) {
   'use strict';
-  root = root || (typeof window !== 'undefined' ? window : (typeof self !== 'undefined' ? self : globalThis));
 
   function escapeCSV(field) {
     if (field === null || field === undefined) return '';
@@ -24,6 +16,7 @@
   }
 
   function downloadFile(content, fileName, mimeType) {
+    if (typeof document === 'undefined') return;
     const blob = new Blob([content], { type: mimeType });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -35,22 +28,8 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  // --- CSV Export for Expenses ---
   function exportExpensesToCSV(expenses, fileName = 'expensia_expenses.csv') {
-    const utils = root.ExpensiaUtils;
-    const headers = [
-      'ID',
-      'Date',
-      'Title',
-      'Description',
-      'Category',
-      'Amount (INR)',
-      'Payment Method',
-      'Reference Number',
-      'Reimbursable',
-      'Notes'
-    ];
-
+    const headers = ['ID', 'Date', 'Title', 'Description', 'Category', 'Amount (INR)', 'Payment Method', 'Reference', 'Notes'];
     const rows = (expenses || []).map((e) => [
       e.id,
       e.date,
@@ -60,7 +39,6 @@
       (e.amount || 0).toFixed(2),
       e.paymentMethod || 'Cash',
       e.referenceNumber || '',
-      e.isReimbursable ? 'Yes' : 'No',
       e.notes || ''
     ]);
 
@@ -72,22 +50,8 @@
     downloadFile(csvContent, fileName, 'text/csv;charset=utf-8;');
   }
 
-  // --- CSV Export for Invoices ---
   function exportInvoicesToCSV(invoices, fileName = 'expensia_invoices.csv') {
-    const headers = [
-      'Invoice Number',
-      'Type',
-      'Customer / Prepared By',
-      'Issue Date',
-      'Due Date',
-      'Status',
-      'Subtotal (INR)',
-      'Tax (INR)',
-      'Grand Total (INR)',
-      'Amount Paid (INR)',
-      'Balance Due (INR)'
-    ];
-
+    const headers = ['Invoice Number', 'Type', 'Party Name', 'Issue Date', 'Due Date', 'Status', 'Grand Total (INR)', 'Amount Paid (INR)', 'Balance Due (INR)'];
     const rows = (invoices || []).map((inv) => [
       inv.invoiceNumber || inv.statementNumber || '',
       inv.type || 'Customer',
@@ -95,8 +59,6 @@
       inv.issueDate || inv.generatedDateISO || '',
       inv.dueDate || '',
       inv.status || 'Finalized',
-      (inv.subtotal || 0).toFixed(2),
-      (inv.taxAmount || 0).toFixed(2),
       (inv.grandTotal || 0).toFixed(2),
       (inv.amountPaid || 0).toFixed(2),
       (inv.balanceDue || 0).toFixed(2)
@@ -110,10 +72,7 @@
     downloadFile(csvContent, fileName, 'text/csv;charset=utf-8;');
   }
 
-  // --- Genuine Excel SpreadsheetML (.xml / .xls) Export ---
   function exportExpensesToExcel(expenses, fileName = 'expensia_expenses.xls') {
-    const utils = root.ExpensiaUtils;
-
     function escapeXml(unsafe) {
       if (unsafe === null || unsafe === undefined) return '';
       return String(unsafe)
@@ -147,7 +106,7 @@
   <Styles>
     <Style ss:ID="HeaderStyle">
       <Font ss:Bold="1" ss:Color="#FFFFFF"/>
-      <Interior ss:Color="#0F172A" ss:Pattern="Solid"/>
+      <Interior ss:Color="#4F46E5" ss:Pattern="Solid"/>
       <Alignment ss:Horizontal="Center"/>
     </Style>
     <Style ss:ID="CurrencyStyle">
@@ -182,9 +141,15 @@
     downloadFile(excelXml, fileName, 'application/vnd.ms-excel;charset=utf-8;');
   }
 
-  return {
+  const reports = {
     exportExpensesToCSV,
     exportInvoicesToCSV,
     exportExpensesToExcel
   };
-});
+
+  E.reports = reports;
+  if (typeof module !== 'undefined' && module.exports) {
+    Object.assign(module.exports, reports);
+    module.exports.reports = reports;
+  }
+})(typeof window !== 'undefined' ? (window.Expensia = window.Expensia || {}) : (module.exports = {}));

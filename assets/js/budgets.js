@@ -1,33 +1,23 @@
 /**
- * Expensia - Budget Planner Module
- * Overall & Category-Wise Monthly Budgets, Utilization & Threshold Alerts
- * Designed & Developed by Hemchandra.
+ * EXPENSIA - Budget Planning & Threshold Alerts Module
+ * Namespace: window.Expensia.budgets
  */
 
-(function (root, factory) {
-  if (typeof module === 'object' && module.exports) {
-    module.exports = factory(root);
-  } else {
-    root.ExpensiaBudgets = factory(root);
-  }
-})(typeof self !== 'undefined' ? self : this, function (root) {
+(function (E) {
   'use strict';
-  root = root || (typeof window !== 'undefined' ? window : (typeof self !== 'undefined' ? self : globalThis));
 
   async function getBudgetsForMonth(year, monthIndex) {
-    const db = root.ExpensiaDB;
-    const utils = root.ExpensiaUtils;
+    const db = E.db || (typeof window !== 'undefined' && window.Expensia && window.Expensia.db);
+    const utils = E.utils || (typeof window !== 'undefined' && window.Expensia && window.Expensia.utils);
     if (!db || !utils) return [];
 
     const monthKey = `${year}-${String(monthIndex + 1).padStart(2, '0')}`;
     const allBudgets = await db.getAll('budgets');
     const monthBudgets = allBudgets.filter((b) => b.monthYear === monthKey);
 
-    // Get all expenses for this month to calculate spent & remaining
     const allExpenses = await db.getAll('expenses');
     const monthExpenses = allExpenses.filter((e) => e.date && e.date.startsWith(monthKey));
 
-    // Calculate total spent per category and overall
     let totalSpentPaise = 0;
     const catSpentMap = {};
 
@@ -44,12 +34,9 @@
       const remainingPaise = budgetPaise - spentPaise;
       const utilizationPct = budgetPaise > 0 ? Math.round((spentPaise / budgetPaise) * 100) : 0;
 
-      let status = 'normal'; // < 80%
-      if (utilizationPct >= 100) {
-        status = 'exceeded';
-      } else if (utilizationPct >= 80) {
-        status = 'warning';
-      }
+      let status = 'normal';
+      if (utilizationPct >= 100) status = 'exceeded';
+      else if (utilizationPct >= 80) status = 'warning';
 
       return {
         ...b,
@@ -66,8 +53,8 @@
   }
 
   async function setBudget(year, monthIndex, category = 'overall', amount) {
-    const db = root.ExpensiaDB;
-    const utils = root.ExpensiaUtils;
+    const db = E.db || (typeof window !== 'undefined' && window.Expensia && window.Expensia.db);
+    const utils = E.utils || (typeof window !== 'undefined' && window.Expensia && window.Expensia.utils);
     if (!db || !utils) return false;
 
     const amt = parseFloat(amount);
@@ -92,13 +79,19 @@
   }
 
   async function deleteBudget(budgetId) {
-    const db = root.ExpensiaDB;
+    const db = E.db || (typeof window !== 'undefined' && window.Expensia && window.Expensia.db);
     return await db.deleteItem('budgets', budgetId);
   }
 
-  return {
+  const budgets = {
     getBudgetsForMonth,
     setBudget,
     deleteBudget
   };
-});
+
+  E.budgets = budgets;
+  if (typeof module !== 'undefined' && module.exports) {
+    Object.assign(module.exports, budgets);
+    module.exports.budgets = budgets;
+  }
+})(typeof window !== 'undefined' ? (window.Expensia = window.Expensia || {}) : (module.exports = {}));

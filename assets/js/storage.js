@@ -1,21 +1,13 @@
 /**
- * Expensia - LocalStorage Preferences & Application Settings
- * Designed & Developed by Hemchandra.
+ * EXPENSIA - LocalStorage Preferences & Application Settings
+ * Namespace: window.Expensia.storage
  */
 
-(function (root, factory) {
-  if (typeof module === 'object' && module.exports) {
-    module.exports = factory(root);
-  } else {
-    root.ExpensiaStorage = factory(root);
-  }
-})(typeof self !== 'undefined' ? self : this, function (root) {
+(function (E) {
   'use strict';
-  root = root || (typeof window !== 'undefined' ? window : (typeof self !== 'undefined' ? self : globalThis));
 
-  const STORAGE_KEY_SETTINGS = 'expensia_settings_v1';
-  const STORAGE_KEY_MIGRATION = 'expensia_migrated_v2';
-  const STORAGE_KEY_SEQ = 'expensia_inv_seq';
+  const SETTINGS_KEY = 'expensia_settings_v2';
+  const MIGRATION_KEY = 'expensia_migrated_v2';
 
   const DEFAULT_SETTINGS = {
     userName: '',
@@ -24,17 +16,18 @@
     dateFormat: 'DD MMM YYYY',
     firstDayOfWeek: 1, // Monday
     theme: 'system', // 'light' | 'dark' | 'system'
+    accentColor: '#6366F1',
     businessInfo: {
       name: '',
       address: '',
       email: '',
       phone: '',
       gstNumber: '',
-      website: ''
+      logoData: null
     },
     invoiceDefaults: {
       prefix: 'INV',
-      defaultTaxRate: 18, // 18% GST default in India
+      defaultTaxRate: 18,
       defaultPaymentTerms: 'Payment due within 15 days of invoice date.',
       defaultNotes: 'Thank you for your business!',
       nextNumber: 1
@@ -44,7 +37,7 @@
   function getSettings() {
     try {
       if (typeof localStorage === 'undefined') return { ...DEFAULT_SETTINGS };
-      const raw = localStorage.getItem(STORAGE_KEY_SETTINGS);
+      const raw = localStorage.getItem(SETTINGS_KEY);
       if (!raw) return { ...DEFAULT_SETTINGS };
       const parsed = JSON.parse(raw);
       return {
@@ -54,7 +47,6 @@
         invoiceDefaults: { ...DEFAULT_SETTINGS.invoiceDefaults, ...(parsed.invoiceDefaults || {}) }
       };
     } catch (e) {
-      console.error('Error loading settings from localStorage:', e);
       return { ...DEFAULT_SETTINGS };
     }
   }
@@ -63,7 +55,7 @@
     try {
       if (typeof localStorage === 'undefined') return false;
       const current = getSettings();
-      const updated = {
+      const merged = {
         ...current,
         ...newSettings,
         businessInfo: {
@@ -75,38 +67,28 @@
           ...((newSettings && newSettings.invoiceDefaults) || {})
         }
       };
-      localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(updated));
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(merged));
       return true;
     } catch (e) {
-      console.error('Error saving settings to localStorage:', e);
       return false;
     }
   }
 
   function getNextInvoiceSequence() {
-    try {
-      const settings = getSettings();
-      return settings.invoiceDefaults.nextNumber || 1;
-    } catch (e) {
-      return 1;
-    }
+    return getSettings().invoiceDefaults.nextNumber || 1;
   }
 
   function incrementInvoiceSequence() {
-    try {
-      const settings = getSettings();
-      const next = (settings.invoiceDefaults.nextNumber || 1) + 1;
-      settings.invoiceDefaults.nextNumber = next;
-      saveSettings(settings);
-      return next;
-    } catch (e) {
-      return 1;
-    }
+    const settings = getSettings();
+    const next = (settings.invoiceDefaults.nextNumber || 1) + 1;
+    settings.invoiceDefaults.nextNumber = next;
+    saveSettings(settings);
+    return next;
   }
 
   function isMigrated() {
     try {
-      return localStorage.getItem(STORAGE_KEY_MIGRATION) === 'true';
+      return localStorage.getItem(MIGRATION_KEY) === 'true';
     } catch (e) {
       return false;
     }
@@ -114,11 +96,11 @@
 
   function setMigrated(status = true) {
     try {
-      localStorage.setItem(STORAGE_KEY_MIGRATION, status ? 'true' : 'false');
+      localStorage.setItem(MIGRATION_KEY, status ? 'true' : 'false');
     } catch (e) {}
   }
 
-  return {
+  const storage = {
     getSettings,
     saveSettings,
     getNextInvoiceSequence,
@@ -127,4 +109,10 @@
     setMigrated,
     DEFAULT_SETTINGS
   };
-});
+
+  E.storage = storage;
+  if (typeof module !== 'undefined' && module.exports) {
+    Object.assign(module.exports, storage);
+    module.exports.storage = storage;
+  }
+})(typeof window !== 'undefined' ? (window.Expensia = window.Expensia || {}) : (module.exports = {}));

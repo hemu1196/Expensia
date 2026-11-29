@@ -1,58 +1,39 @@
 /**
- * Expensia - Invoices & Monthly Statements Module
- * Separate Monthly Expense Statements & Professional Customer Invoices
- * Designed & Developed by Hemchandra.
+ * EXPENSIA - Invoices & Monthly Statements Module
+ * Namespace: window.Expensia.invoices
  */
 
-(function (root, factory) {
-  if (typeof module === 'object' && module.exports) {
-    module.exports = factory(root);
-  } else {
-    root.ExpensiaInvoices = factory(root);
-  }
-})(typeof self !== 'undefined' ? self : this, function (root) {
+(function (E) {
   'use strict';
-  root = root || (typeof window !== 'undefined' ? window : (typeof self !== 'undefined' ? self : globalThis));
 
-  // --- Invoice CRUD ---
   async function getAllInvoices() {
-    const db = root.ExpensiaDB;
+    const db = E.db || (typeof window !== 'undefined' && window.Expensia && window.Expensia.db);
     if (!db) return [];
     try {
       const invoices = await db.getAll('invoices');
       return invoices.sort((a, b) => new Date(b.issueDate || b.createdAt) - new Date(a.issueDate || a.createdAt));
     } catch (e) {
-      console.error('Error fetching invoices:', e);
       return [];
     }
   }
 
   async function getInvoiceById(id) {
-    const db = root.ExpensiaDB;
+    const db = E.db || (typeof window !== 'undefined' && window.Expensia && window.Expensia.db);
     if (!db) return null;
     return await db.getById('invoices', id);
   }
 
   async function saveCustomerInvoice(invoiceData) {
-    const db = root.ExpensiaDB;
-    const utils = root.ExpensiaUtils;
-    const storage = root.ExpensiaStorage;
-    const validation = root.ExpensiaValidation;
+    const db = E.db || (typeof window !== 'undefined' && window.Expensia && window.Expensia.db);
+    const utils = E.utils || (typeof window !== 'undefined' && window.Expensia && window.Expensia.utils);
+    const storage = E.storage || (typeof window !== 'undefined' && window.Expensia && window.Expensia.storage);
+    const validation = E.validation || (typeof window !== 'undefined' && window.Expensia && window.Expensia.validation);
 
     const validationResult = validation.validateCustomerInvoice(invoiceData);
     if (!validationResult.isValid) {
       throw new Error(validationResult.errors.map((e) => e.message).join(' '));
     }
 
-    // Check unique invoice number if adding new
-    if (!invoiceData.id) {
-      const existing = await db.getByIndex('invoices', 'invoiceNumber', invoiceData.invoiceNumber);
-      if (existing && existing.length > 0) {
-        throw new Error(`Invoice number "${invoiceData.invoiceNumber}" already exists. Please choose a unique number.`);
-      }
-    }
-
-    // Calculate line item totals and subtotal with paise precision
     let subtotalPaise = 0;
     const items = (invoiceData.items || []).map((item) => {
       const qty = parseFloat(item.quantity) || 1;
@@ -69,7 +50,6 @@
       };
     });
 
-    // Discount
     let discountPaise = 0;
     if (invoiceData.discountPercent) {
       const pct = parseFloat(invoiceData.discountPercent) || 0;
@@ -80,35 +60,25 @@
 
     const discountedSubtotal = Math.max(0, subtotalPaise - discountPaise);
 
-    // Tax
     let taxPaise = 0;
     const taxPercent = parseFloat(invoiceData.taxPercent) || 0;
     if (taxPercent > 0) {
       taxPaise = Math.round((discountedSubtotal * taxPercent) / 100);
     }
 
-    // Shipping / Additional
     const shippingPaise = utils.toPaise(invoiceData.shippingCharges || 0);
-
-    // Grand total
     const grandTotalPaise = discountedSubtotal + taxPaise + shippingPaise;
     const amountPaidPaise = utils.toPaise(invoiceData.amountPaid || 0);
     const balanceDuePaise = Math.max(0, grandTotalPaise - amountPaidPaise);
 
-    // Auto status determination
     let status = invoiceData.status || 'Draft';
     if (status !== 'Draft') {
-      if (balanceDuePaise === 0 && grandTotalPaise > 0) {
-        status = 'Paid';
-      } else if (amountPaidPaise > 0 && balanceDuePaise > 0) {
-        status = 'Partially Paid';
-      } else {
+      if (balanceDuePaise === 0 && grandTotalPaise > 0) status = 'Paid';
+      else if (amountPaidPaise > 0 && balanceDuePaise > 0) status = 'Partially Paid';
+      else {
         const today = utils.getTodayISO();
-        if (invoiceData.dueDate && invoiceData.dueDate < today) {
-          status = 'Overdue';
-        } else {
-          status = 'Unpaid';
-        }
+        if (invoiceData.dueDate && invoiceData.dueDate < today) status = 'Overdue';
+        else status = 'Unpaid';
       }
     }
 
@@ -158,18 +128,15 @@
       await db.put('invoices', invoiceRecord);
     } else {
       await db.add('invoices', invoiceRecord);
-      // Increment next invoice sequence in settings
-      if (storage) {
-        storage.incrementInvoiceSequence();
-      }
+      if (storage) storage.incrementInvoiceSequence();
     }
 
     return invoiceRecord;
   }
 
   async function recordInvoicePayment(invoiceId, paymentAmount, paymentMethod = 'UPI', paymentDate = null, notes = '') {
-    const db = root.ExpensiaDB;
-    const utils = root.ExpensiaUtils;
+    const db = E.db || (typeof window !== 'undefined' && window.Expensia && window.Expensia.db);
+    const utils = E.utils || (typeof window !== 'undefined' && window.Expensia && window.Expensia.utils);
 
     const invoice = await db.getById('invoices', invoiceId);
     if (!invoice) throw new Error('Invoice not found.');
@@ -195,10 +162,7 @@
     const payments = Array.isArray(invoice.payments) ? invoice.payments : [];
     payments.push(paymentRecord);
 
-    let status = 'Partially Paid';
-    if (newBalanceDuePaise === 0) {
-      status = 'Paid';
-    }
+    const status = newBalanceDuePaise === 0 ? 'Paid' : 'Partially Paid';
 
     const updated = {
       ...invoice,
@@ -216,14 +180,14 @@
   }
 
   async function deleteInvoice(id) {
-    const db = root.ExpensiaDB;
+    const db = E.db || (typeof window !== 'undefined' && window.Expensia && window.Expensia.db);
     return await db.deleteItem('invoices', id);
   }
 
   async function duplicateInvoice(id) {
-    const db = root.ExpensiaDB;
-    const utils = root.ExpensiaUtils;
-    const storage = root.ExpensiaStorage;
+    const db = E.db || (typeof window !== 'undefined' && window.Expensia && window.Expensia.db);
+    const utils = E.utils || (typeof window !== 'undefined' && window.Expensia && window.Expensia.utils);
+    const storage = E.storage || (typeof window !== 'undefined' && window.Expensia && window.Expensia.storage);
 
     const existing = await db.getById('invoices', id);
     if (!existing) throw new Error('Invoice not found.');
@@ -254,11 +218,10 @@
     return copy;
   }
 
-  // --- Monthly Expense Statement Builder ---
   async function generateMonthlyStatement(year, monthIndex, preparedBy, includedExpenseIds = null, notes = '') {
-    const db = root.ExpensiaDB;
-    const utils = root.ExpensiaUtils;
-    const validation = root.ExpensiaValidation;
+    const db = E.db || (typeof window !== 'undefined' && window.Expensia && window.Expensia.db);
+    const utils = E.utils || (typeof window !== 'undefined' && window.Expensia && window.Expensia.utils);
+    const validation = E.validation || (typeof window !== 'undefined' && window.Expensia && window.Expensia.validation);
 
     const y = parseInt(year, 10);
     const m = parseInt(monthIndex, 10);
@@ -273,7 +236,6 @@
       monthExpenses = monthExpenses.filter((e) => allowedSet.has(e.id));
     }
 
-    // Sort by date ascending for clean statement flow
     monthExpenses.sort((a, b) => new Date(a.date) - new Date(b.date));
 
     const statementData = {
@@ -332,7 +294,7 @@
     return statement;
   }
 
-  return {
+  const invoices = {
     getAllInvoices,
     getInvoiceById,
     saveCustomerInvoice,
@@ -341,4 +303,10 @@
     duplicateInvoice,
     generateMonthlyStatement
   };
-});
+
+  E.invoices = invoices;
+  if (typeof module !== 'undefined' && module.exports) {
+    Object.assign(module.exports, invoices);
+    module.exports.invoices = invoices;
+  }
+})(typeof window !== 'undefined' ? (window.Expensia = window.Expensia || {}) : (module.exports = {}));

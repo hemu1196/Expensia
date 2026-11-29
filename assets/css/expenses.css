@@ -1,195 +1,192 @@
 /**
- * Expensia - Expense Management Styles
- * Designed & Developed by Hemchandra.
+ * EXPENSIA - Expenses Management Styles
  */
 
-.expenses-filter-bar {
+.expenses-toolbar {
   background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 1.1rem;
-  margin-bottom: 1.4rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 1rem;
 }
 
-.filter-row-primary {
+.toolbar-primary {
   display: flex;
   align-items: center;
   gap: 0.85rem;
   flex-wrap: wrap;
 }
 
-.search-input-wrap {
+.search-box-wrap {
   position: relative;
   flex: 1;
-  min-width: 220px;
+  min-width: 240px;
 }
 
-.search-icon {
+.search-box-icon {
   position: absolute;
-  left: 0.75rem;
+  left: 0.85rem;
   top: 50%;
   transform: translateY(-50%);
   color: var(--text-muted);
-  font-size: 0.95rem;
   pointer-events: none;
+  width: 16px;
+  height: 16px;
 }
 
-.search-input-wrap .form-control {
-  padding-left: 2.3rem;
+.search-box-wrap input {
+  padding-left: 2.4rem;
 }
 
-.filter-row-secondary {
+.toolbar-filters {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.75rem;
   flex-wrap: wrap;
-  padding-top: 0.6rem;
-  border-top: 1px dashed var(--border-color);
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border-light);
 }
 
-.filter-chip-group {
+.filter-group {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 
-.filter-select {
-  font-size: 0.84rem;
-  padding: 0.45rem 0.75rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-input);
-  color: var(--text-main);
-  outline: none;
-  cursor: pointer;
+.filter-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
-.filter-date-input {
-  font-size: 0.82rem;
-  padding: 0.4rem 0.65rem;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  background: var(--bg-input);
-  color: var(--text-main);
-  outline: none;
-}
-
-/* Bulk Selection Toolbar */
-.bulk-selection-bar {
-  background-color: var(--primary-900);
-  color: #ffffff;
-  padding: 0.75rem 1.2rem;
-  border-radius: var(--radius-sm);
-  margin-bottom: 1rem;
+/* Bulk Bar */
+.bulk-bar {
+  background: var(--bg-sidebar);
+  color: #FFFFFF;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  animation: slideUp 0.2s ease both;
+  animation: fadeIn 150ms ease both;
 }
 
-.bulk-selection-info {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+/* Responsive Table */
+.table-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
   font-size: 0.88rem;
-  font-weight: 500;
 }
 
-.bulk-selection-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
+.data-table th {
+  padding: 0.85rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-light);
+  white-space: nowrap;
 }
 
-/* Expense List Table */
-.expense-row-checkbox {
+.data-table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-main);
+  vertical-align: middle;
+}
+
+.data-table tbody tr {
+  transition: background var(--transition-fast);
+}
+
+.data-table tbody tr:hover {
+  background: var(--bg-card-hover);
+}
+
+.checkbox-cell {
+  width: 40px;
+  text-align: center;
+}
+
+.row-checkbox {
   width: 18px;
   height: 18px;
   cursor: pointer;
-  accent-color: var(--accent-600);
+  accent-color: var(--primary-500);
 }
 
-.category-tag {
+.action-cell {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.action-cluster {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.25rem 0.6rem;
-  border-radius: var(--radius-full);
-  font-size: 0.78rem;
-  font-weight: 600;
-  background-color: var(--bg-surface);
-  white-space: nowrap;
 }
 
-.expense-amount-cell {
-  font-weight: 700;
-  color: var(--text-main);
-  font-size: 0.95rem;
-  white-space: nowrap;
-}
-
-.action-buttons-group {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.action-btn {
+.table-action-btn {
   background: transparent;
   border: 1px solid transparent;
-  padding: 0.3rem 0.5rem;
-  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--radius-xs);
   color: var(--text-muted);
   cursor: pointer;
   transition: all var(--transition-fast);
-  font-size: 0.85rem;
   line-height: 1;
 }
 
-.action-btn:hover {
-  background-color: var(--bg-surface);
+.table-action-btn:hover {
+  background: var(--bg-surface);
   color: var(--text-main);
-  border-color: var(--border-color);
+  border-color: var(--border-light);
 }
 
-.action-btn.btn-delete:hover {
-  background-color: var(--danger-bg);
-  color: var(--danger);
-  border-color: rgba(239, 68, 68, 0.2);
+.table-action-btn.delete:hover {
+  background: var(--danger-50);
+  color: var(--danger-500);
+  border-color: var(--danger-500);
 }
 
-.receipt-indicator {
-  display: inline-flex;
-  align-items: center;
-  color: var(--accent-600);
-  cursor: pointer;
-  font-size: 0.95rem;
-  margin-left: 0.35rem;
-}
-
-/* Receipt Preview Modal */
-.receipt-preview-box {
-  width: 100%;
-  max-height: 500px;
-  overflow: auto;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+/* Pagination */
+.pagination-bar {
   display: flex;
   align-items: center;
-  justify-content: center;
-  background: #f8fafc;
-  padding: 0.5rem;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--border-light);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
-.receipt-preview-box img {
-  max-width: 100%;
-  max-height: 480px;
-  object-fit: contain;
-  border-radius: 4px;
+.page-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
 }

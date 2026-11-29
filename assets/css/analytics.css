@@ -1,139 +1,62 @@
 /**
- * Expensia - Analytics Styles
- * Designed & Developed by Hemchandra.
+ * EXPENSIA - Analytics & Insights Styles
  */
 
-.analytics-filter-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.5rem;
-  flex-wrap: wrap;
-  gap: 1rem;
+.insights-hero-card {
+  background: var(--brand-gradient);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 1.6rem;
+  margin-bottom: 1.8rem;
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.25);
 }
 
-.analytics-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1.2rem;
-  margin-bottom: 1.5rem;
-}
-
-.analytics-stat-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 1.1rem 1.3rem;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-}
-
-.analytics-stat-label {
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.35rem;
-}
-
-.analytics-stat-value {
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: var(--text-main);
-  line-height: 1.2;
-}
-
-.analytics-stat-sub {
-  font-size: 0.76rem;
-  color: var(--text-light);
-  margin-top: 0.25rem;
-}
-
-.analytics-grid-two {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.4rem;
-  margin-bottom: 1.5rem;
-}
-
-/* Category Breakdown Bars */
-.category-breakdown-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.category-bar-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.category-bar-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.84rem;
-}
-
-.category-bar-name {
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.category-bar-stats {
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.category-bar-track {
-  height: 7px;
-  background-color: var(--bg-surface);
-  border-radius: var(--radius-full);
-  overflow: hidden;
-}
-
-.category-bar-fill {
-  height: 100%;
-  border-radius: var(--radius-full);
-  transition: width 0.4s ease;
-}
-
-/* Payment Method Pills */
-.payment-methods-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 0.85rem;
-}
-
-.payment-pill-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  padding: 0.85rem 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.payment-pill-name {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.payment-pill-amount {
-  font-size: 1.05rem;
+.insights-hero-title {
+  font-size: 1.1rem;
   font-weight: 700;
-  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
 }
 
-.payment-pill-share {
-  font-size: 0.72rem;
-  color: var(--accent-600);
-  font-weight: 600;
+.insights-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.insight-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.top5-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.top5-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+}
+
+.top5-rank {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: var(--primary-500);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
 }
