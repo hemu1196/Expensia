@@ -6,12 +6,13 @@
 
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory();
+    module.exports = factory(root);
   } else {
-    root.ExpensiaDashboard = factory();
+    root.ExpensiaDashboard = factory(root);
   }
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof self !== 'undefined' ? self : this, function (root) {
   'use strict';
+  root = root || (typeof window !== 'undefined' ? window : (typeof self !== 'undefined' ? self : globalThis));
 
   let selectedYear = new Date().getFullYear();
   let selectedMonth = new Date().getMonth(); // 0-based

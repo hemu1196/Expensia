@@ -5,12 +5,13 @@
 
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory();
+    module.exports = factory(root);
   } else {
-    root.ExpensiaDB = factory();
+    root.ExpensiaDB = factory(root);
   }
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof self !== 'undefined' ? self : this, function (root) {
   'use strict';
+  root = root || (typeof window !== 'undefined' ? window : (typeof self !== 'undefined' ? self : globalThis));
 
   const DB_NAME = 'expensia_db';
   const DB_VERSION = 1;

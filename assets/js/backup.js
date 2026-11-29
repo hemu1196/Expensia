@@ -6,12 +6,13 @@
 
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory();
+    module.exports = factory(root);
   } else {
-    root.ExpensiaBackup = factory();
+    root.ExpensiaBackup = factory(root);
   }
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof self !== 'undefined' ? self : this, function (root) {
   'use strict';
+  root = root || (typeof window !== 'undefined' ? window : (typeof self !== 'undefined' ? self : globalThis));
 
   async function createFullBackup() {
     const db = root.ExpensiaDB;

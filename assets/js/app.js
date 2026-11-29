@@ -27,14 +27,22 @@
 
   // --- Initialization ---
   async function initApp() {
-    try {
-      // 1. Initialize IndexedDB
-      await db.openDatabase();
+    // 1. Setup navigation & theme immediately so UI is responsive
+    setupNavigation();
+    setupGlobalListeners();
+    const settings = storage.getSettings();
+    settingsMod.applyTheme(settings.theme || 'system');
+    updateUserHeaderBadge(settings.userName);
 
-      // 2. Load settings and apply theme
-      const settings = storage.getSettings();
-      settingsMod.applyTheme(settings.theme || 'system');
-      updateUserHeaderBadge(settings.userName);
+    const yearEl = document.getElementById('current-year-display');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    setupNetworkStatus();
+    registerServiceWorker();
+
+    try {
+      // 2. Initialize IndexedDB
+      await db.openDatabase();
 
       // 3. Check and safely migrate legacy data (exp_inv_v2)
       const migrationResult = await migration.checkAndMigrate();
@@ -42,27 +50,12 @@
         showMigrationBanner(migrationResult);
       }
 
-      // 4. Setup navigation
-      setupNavigation();
-
-      // 5. Setup global event listeners
-      setupGlobalListeners();
-
-      // 6. Setup PWA Service Worker
-      registerServiceWorker();
-
-      // 7. Load default view (Dashboard)
+      // 4. Load default view (Dashboard)
       await navigateTo('dashboard');
-
-      // 8. Update dynamic footer year
-      const yearEl = document.getElementById('current-year-display');
-      if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-      // 9. Check offline/online status
-      setupNetworkStatus();
     } catch (err) {
       console.error('App initialization error:', err);
-      utils.showToast('Failed to initialize local database: ' + err.message, 'error', 6000);
+      utils.showToast('Database notice: ' + err.message, 'warning', 5000);
+      await navigateTo('dashboard');
     }
   }
 
@@ -255,9 +248,11 @@
     }
 
     // Metric 6: Top Spending Category
-    const topCatObj = expensesMod.getCategoryById(metrics.highestCategory);
-    document.getElementById('dash-top-category').textContent = topCatObj ? topCatObj.name : '—';
-    document.getElementById('dash-top-category-amount').textContent = metrics.highestCategoryFormatted;
+    const topCatObj = metrics.highestCategory ? expensesMod.getCategoryById(metrics.highestCategory) : null;
+    const topCatEl = document.getElementById('dash-top-category');
+    if (topCatEl) topCatEl.textContent = topCatObj ? topCatObj.name : '—';
+    const topCatAmtEl = document.getElementById('dash-top-category-amount');
+    if (topCatAmtEl) topCatAmtEl.textContent = topCatObj ? metrics.highestCategoryFormatted : '₹0.00';
 
     // Render Spending Trend Bar Chart
     const trendCanvas = document.getElementById('dash-trend-chart');
@@ -443,6 +438,21 @@
         updateBulkSelectionBar();
       });
     });
+
+    const selectAllChk = document.getElementById('expense-select-all');
+    if (selectAllChk) {
+      selectAllChk.checked = filtered.length > 0 && filtered.every((e) => expensesMod.selectedExpenseIds.has(e.id));
+      selectAllChk.onchange = (ev) => {
+        filtered.forEach((e) => {
+          if (ev.target.checked) expensesMod.selectedExpenseIds.add(e.id);
+          else expensesMod.selectedExpenseIds.delete(e.id);
+        });
+        tbody.querySelectorAll('.expense-row-checkbox').forEach((chk) => {
+          chk.checked = ev.target.checked;
+        });
+        updateBulkSelectionBar();
+      };
+    }
 
     updateBulkSelectionBar();
   }
@@ -1037,8 +1047,10 @@
     const expenses = await expensesMod.getAllExpenses();
     const invoices = await invoicesMod.getAllInvoices();
 
-    document.getElementById('report-expenses-count').textContent = `${expenses.length} records available`;
-    document.getElementById('report-invoices-count').textContent = `${invoices.length} records available`;
+    const expCountEl = document.getElementById('report-expenses-count');
+    if (expCountEl) expCountEl.textContent = `${expenses.length} records available`;
+    const invCountEl = document.getElementById('report-invoices-count');
+    if (invCountEl) invCountEl.textContent = `${invoices.length} records available`;
   }
 
   // --- View: Settings ---
@@ -1149,7 +1161,7 @@
   }
 
   function registerServiceWorker() {
-    if ('serviceWorker' in navigator) {
+    if ('serviceWorker' in navigator && window.location && window.location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./service-worker.js')
           .then((reg) => {
@@ -1960,6 +1972,24 @@
     deleteBudget,
     openCalendarDayDetails,
     closeModal,
+    loadStatementExpensesPicker,
+    recalcInvoiceEditorTotals,
+    bulkDeleteExpenses: async () => {
+      const ids = Array.from(expensesMod.selectedExpenseIds);
+      if (!ids.length) {
+        utils.showToast('No items selected for bulk deletion.', 'warning');
+        return;
+      }
+      const confirmed = await utils.confirmDialog(
+        'Bulk Delete Expenses',
+        `Are you sure you want to delete ${ids.length} selected expense records?`,
+        { isDanger: true, confirmText: 'Delete Selected' }
+      );
+      if (!confirmed) return;
+      const count = await expensesMod.bulkDeleteExpenses(ids);
+      utils.showToast(`Deleted ${count} expenses successfully.`, 'info');
+      await renderExpensesList();
+    },
     // Demo data
     loadDemoData: async () => {
       const confirmed = await utils.confirmDialog('Load Demo Data', 'This will add realistic sample expenses, a monthly budget, and a sample customer invoice for demonstration.');

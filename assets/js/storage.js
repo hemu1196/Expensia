@@ -5,12 +5,13 @@
 
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory();
+    module.exports = factory(root);
   } else {
-    root.ExpensiaStorage = factory();
+    root.ExpensiaStorage = factory(root);
   }
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof self !== 'undefined' ? self : this, function (root) {
   'use strict';
+  root = root || (typeof window !== 'undefined' ? window : (typeof self !== 'undefined' ? self : globalThis));
 
   const STORAGE_KEY_SETTINGS = 'expensia_settings_v1';
   const STORAGE_KEY_MIGRATION = 'expensia_migrated_v2';

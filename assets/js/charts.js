@@ -6,21 +6,24 @@
 
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory();
+    module.exports = factory(root);
   } else {
-    root.ExpensiaCharts = factory();
+    root.ExpensiaCharts = factory(root);
   }
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof self !== 'undefined' ? self : this, function (root) {
   'use strict';
+  root = root || (typeof window !== 'undefined' ? window : (typeof self !== 'undefined' ? self : globalThis));
 
   function setupCanvas(canvas) {
     const dpr = window.devicePixelRatio || 1;
     const rect = canvas.getBoundingClientRect();
-    const width = rect.width || canvas.width || 400;
-    const height = rect.height || canvas.height || 260;
+    const width = Math.max(rect.width || canvas.offsetWidth || canvas.clientWidth || 400, 200);
+    const height = Math.max(rect.height || canvas.offsetHeight || canvas.clientHeight || 260, 150);
 
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
 
     const ctx = canvas.getContext('2d');
     ctx.scale(dpr, dpr);

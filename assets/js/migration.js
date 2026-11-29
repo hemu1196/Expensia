@@ -6,12 +6,13 @@
 
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory();
+    module.exports = factory(root);
   } else {
-    root.ExpensiaMigration = factory();
+    root.ExpensiaMigration = factory(root);
   }
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof self !== 'undefined' ? self : this, function (root) {
   'use strict';
+  root = root || (typeof window !== 'undefined' ? window : (typeof self !== 'undefined' ? self : globalThis));
 
   const LEGACY_STORAGE_KEY = 'exp_inv_v2';
   const BACKUP_STORAGE_KEY = 'exp_inv_v2_backup';
