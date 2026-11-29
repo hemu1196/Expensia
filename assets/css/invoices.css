@@ -1,0 +1,386 @@
+/**
+ * Expensia - Invoices & Expense Statements Styles (Screen & Print)
+ * Designed & Developed by Hemchandra.
+ */
+
+.invoice-subnav {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.4rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+.invoice-subnav-btn {
+  background: transparent;
+  border: none;
+  font-family: var(--font-family);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.invoice-subnav-btn.active {
+  background-color: var(--primary-900);
+  color: #ffffff;
+}
+
+.invoice-editor-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Dynamic Line Items Table in Editor */
+.line-items-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.line-items-table th {
+  padding: 0.65rem 0.8rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.line-items-table td {
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+.line-items-table .item-desc-input {
+  width: 100%;
+}
+
+.line-items-table .item-num-input {
+  width: 90px;
+  text-align: right;
+}
+
+.line-items-table .item-total-display {
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Printable A4 Document Layout (Both Screen Preview and Print) */
+.a4-document-wrapper {
+  background: #ffffff;
+  color: #1a1a2e;
+  max-width: 820px;
+  margin: 1.5rem auto;
+  padding: 2.5rem;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+  font-size: 14px;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.doc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid #0f172a;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.doc-brand-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.1;
+}
+
+.doc-brand-sub {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-top: 0.25rem;
+}
+
+.doc-meta-block {
+  text-align: right;
+}
+
+.doc-type-badge {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #059669;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.35rem;
+}
+
+.doc-meta-row {
+  font-size: 0.84rem;
+  color: #475569;
+}
+
+.doc-meta-row strong {
+  color: #0f172a;
+}
+
+/* Party Addresses Grid */
+.doc-parties-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 1.8rem;
+}
+
+.party-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.party-title {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: #64748b;
+  margin-bottom: 0.3rem;
+}
+
+.party-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.party-detail {
+  font-size: 0.85rem;
+  color: #334155;
+  white-space: pre-line;
+}
+
+/* Document Table */
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.8rem;
+}
+
+.doc-table thead tr {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+.doc-table th {
+  padding: 0.7rem 0.9rem;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: left;
+}
+
+.doc-table th.text-right,
+.doc-table td.text-right {
+  text-align: right;
+}
+
+.doc-table th.text-center,
+.doc-table td.text-center {
+  text-align: center;
+}
+
+.doc-table tbody tr {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.doc-table tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.doc-table td {
+  padding: 0.75rem 0.9rem;
+  font-size: 0.86rem;
+  color: #1e293b;
+}
+
+/* Document Calculations Summary */
+.doc-summary-grid {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1.8rem;
+}
+
+.doc-calc-box {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.doc-calc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  color: #475569;
+}
+
+.doc-calc-row.grand-total {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  padding-top: 0.6rem;
+  border-top: 2px solid #0f172a;
+  margin-top: 0.35rem;
+}
+
+/* Words Box */
+.doc-words-box {
+  background-color: #f8fafc;
+  border-left: 4px solid #059669;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.8rem;
+  border-radius: 0 4px 4px 0;
+}
+
+.doc-words-title {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: #64748b;
+  margin-bottom: 0.2rem;
+}
+
+.doc-words-value {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+/* Bottom Notes & Signature */
+.doc-footer-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1.2fr;
+  gap: 2rem;
+  align-items: flex-end;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 1.4rem;
+  page-break-inside: avoid;
+}
+
+.doc-notes-block {
+  font-size: 0.82rem;
+  color: #475569;
+}
+
+.doc-notes-block strong {
+  color: #0f172a;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.doc-signature-block {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.doc-signature-line {
+  width: 180px;
+  border-top: 1px solid #0f172a;
+  margin-bottom: 0.4rem;
+  height: 40px;
+}
+
+.doc-signature-text {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* --- PRINT RULES (A4 Optimized) --- */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 12mm 15mm 12mm;
+  }
+
+  body, html {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .app-sidebar,
+  .app-header,
+  .app-footer,
+  .no-print,
+  .btn,
+  .invoice-subnav,
+  .toast-container,
+  .modal-backdrop {
+    display: none !important;
+  }
+
+  .app-main,
+  .app-content {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .a4-document-wrapper {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .doc-header thead tr,
+  .doc-table thead tr {
+    background-color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .doc-table thead th {
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .doc-words-box {
+    background-color: #f1f5f9 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .doc-table tbody tr:nth-child(even) {
+    background-color: #f8fafc !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .doc-table tr {
+    page-break-inside: avoid;
+  }
+
+  .doc-footer-grid {
+    page-break-inside: avoid;
+  }
+}
