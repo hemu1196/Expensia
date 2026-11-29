@@ -86,6 +86,7 @@ const expectedScripts = [
   'storage.js',
   'migration.js',
   'validation.js',
+  'store.js',
   'expenses.js',
   'budgets.js',
   'invoices.js',

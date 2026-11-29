@@ -11,19 +11,15 @@
   const DB_VERSION = 1;
 
   const DEFAULT_CATEGORIES = [
-    { id: 'cat_food', name: 'Food & Dining', icon: '🍔', color: '#F59E0B', isCustom: false },
-    { id: 'cat_groceries', name: 'Groceries', icon: '🛒', color: '#10B981', isCustom: false },
-    { id: 'cat_transport', name: 'Transportation', icon: '🚗', color: '#3B82F6', isCustom: false },
-    { id: 'cat_shopping', name: 'Shopping', icon: '🛍️', color: '#EC4899', isCustom: false },
-    { id: 'cat_housing', name: 'Housing & Rent', icon: '🏠', color: '#8B5CF6', isCustom: false },
-    { id: 'cat_utilities', name: 'Utilities', icon: '⚡', color: '#06B6D4', isCustom: false },
-    { id: 'cat_health', name: 'Healthcare', icon: '💊', color: '#EF4444', isCustom: false },
-    { id: 'cat_education', name: 'Education', icon: '📚', color: '#14B8A6', isCustom: false },
-    { id: 'cat_entertainment', name: 'Entertainment', icon: '🎬', color: '#F97316', isCustom: false },
-    { id: 'cat_travel', name: 'Travel', icon: '✈️', color: '#6366F1', isCustom: false },
-    { id: 'cat_personal', name: 'Personal Care', icon: '✨', color: '#D946EF', isCustom: false },
-    { id: 'cat_business', name: 'Business', icon: '💼', color: '#64748B', isCustom: false },
-    { id: 'cat_other', name: 'Other', icon: '📌', color: '#94A3B8', isCustom: false }
+    { id: 'cat_food', name: 'Food & Dining', iconName: 'food', color: '#F97316', isCustom: false },
+    { id: 'cat_transport', name: 'Transportation', iconName: 'transport', color: '#3B82F6', isCustom: false },
+    { id: 'cat_shopping', name: 'Shopping', iconName: 'shopping', color: '#A855F7', isCustom: false },
+    { id: 'cat_bills', name: 'Bills & Utilities', iconName: 'bills', color: '#EF4444', isCustom: false },
+    { id: 'cat_health', name: 'Health & Medical', iconName: 'health', color: '#10B981', isCustom: false },
+    { id: 'cat_entertainment', name: 'Entertainment', iconName: 'entertainment', color: '#EC4899', isCustom: false },
+    { id: 'cat_education', name: 'Education', iconName: 'education', color: '#14B8A6', isCustom: false },
+    { id: 'cat_travel', name: 'Travel', iconName: 'travel', color: '#0EA5E9', isCustom: false },
+    { id: 'cat_other', name: 'Other', iconName: 'other', color: '#64748B', isCustom: false }
   ];
 
   let dbInstance = null;

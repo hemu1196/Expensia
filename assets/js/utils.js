@@ -227,7 +227,7 @@
   }
 
   // --- Toast Notifications ---
-  function showToast(message, type = 'info', duration = 3500) {
+  function showToast(message, type = 'info', duration = 3500, actionOptions = null) {
     if (typeof document === 'undefined') return;
     let shelf = document.getElementById('toast-shelf');
     if (!shelf) {
@@ -240,17 +240,35 @@
     const toast = document.createElement('div');
     toast.className = `toast toast-${type}`;
     toast.setAttribute('role', 'alert');
+
+    let actionHtml = '';
+    if (actionOptions && actionOptions.actionText) {
+      actionHtml = `<button class="toast-action-btn" type="button" style="margin-left: 0.75rem; padding: 0.2rem 0.6rem; border-radius: var(--radius-xs, 4px); background: rgba(255,255,255,0.25); color: inherit; font-weight: 700; font-size: 0.8rem; border: none; cursor: pointer;">${escapeHTML(actionOptions.actionText)}</button>`;
+    }
+
     toast.innerHTML = `
       <span class="toast-msg">${escapeHTML(message)}</span>
-      <button class="close-btn" aria-label="Close" style="color: inherit;">&times;</button>
+      ${actionHtml}
+      <button class="close-btn" aria-label="Close" style="color: inherit; background: none; border: none; font-size: 1.1rem; cursor: pointer; margin-left: 0.5rem;">&times;</button>
     `;
+
+    if (actionOptions && actionOptions.onAction) {
+      const actBtn = toast.querySelector('.toast-action-btn');
+      if (actBtn) {
+        actBtn.addEventListener('click', () => {
+          try { actionOptions.onAction(); } catch (e) { console.error(e); }
+          toast.remove();
+        });
+      }
+    }
 
     toast.querySelector('.close-btn').addEventListener('click', () => toast.remove());
     shelf.appendChild(toast);
 
-    setTimeout(() => {
+    const timer = setTimeout(() => {
       if (toast.parentElement) toast.remove();
     }, duration);
+    if (timer && typeof timer.unref === 'function') timer.unref();
   }
 
   // --- Confirm Dialog ---
@@ -303,6 +321,39 @@
     });
   }
 
+  // --- SVG Icon Provider ---
+  function getSvgIcon(name, size = 18, className = '') {
+    const s = size;
+    const icons = {
+      rupee: '<path d="M6 3h12M6 8h12M6 13l7.5 8M6 13h4a4 4 0 0 0 0-8"/>',
+      edit: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+      trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>',
+      copy: '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+      eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+      plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+      printer: '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+      download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+      upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+      calendar: '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+      receipt: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+      check: '<polyline points="20 6 9 17 4 12"/>',
+      alert: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
+      creditCard: '<rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>',
+      food: '<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>',
+      transport: '<rect x="3" y="11" width="18" height="9" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="7.5" cy="15.5" r="1.5"/><circle cx="16.5" cy="15.5" r="1.5"/>',
+      shopping: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+      bills: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+      health: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+      entertainment: '<rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/>',
+      education: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+      travel: '<polygon points="3 11 22 2 13 21 11 13 3 11"/>',
+      other: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>'
+    };
+
+    const inner = icons[name] || icons.other;
+    return `<svg width="${s}" height="${s}" class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+  }
+
   const utils = {
     toPaise,
     fromPaise,
@@ -321,6 +372,7 @@
     debounce,
     showToast,
     confirmDialog,
+    getSvgIcon,
     MONTH_NAMES,
     MONTH_SHORT_NAMES
   };

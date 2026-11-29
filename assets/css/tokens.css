@@ -1,13 +1,31 @@
 /**
  * EXPENSIA - Design Tokens & Theme Variables
- * Modern Fintech Style (Inspired by Stripe / Linear)
+ * Single Source of Truth for spacing, typography, colors, radii and transitions.
  */
 
 :root {
-  /* Brand Gradients & Accents */
+  color-scheme: light;
+
+  /* Spacing Scale (8px Grid with Half-Steps) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii Scale */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Primary Brand Gradients & Accents */
   --primary-50: #EEF2FF;
   --primary-100: #E0E7FF;
   --primary-200: #C7D2FE;
+  --primary-400: #818CF8;
   --primary-500: #6366F1;
   --primary-600: #4F46E5;
   --primary-700: #4338CA;
@@ -15,87 +33,115 @@
   --brand-gradient: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
   --brand-gradient-hover: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
 
-  /* Status Colors */
+  /* Functional Status Colors */
   --success-50: #ECFDF5;
+  --success-100: #D1FAE5;
   --success-500: #10B981;
   --success-600: #059669;
+
   --warning-50: #FFFBEB;
+  --warning-100: #FEF3C7;
   --warning-500: #F59E0B;
   --warning-600: #D97706;
+
   --danger-50: #FFF1F2;
+  --danger-100: #FFE4E6;
   --danger-500: #F43F5E;
   --danger-600: #E11D48;
-  --info-50: #EFF6FF;
-  --info-500: #3B82F6;
 
-  /* Neutrals (Light Mode) */
-  --bg-page: #F8FAFC;
+  --info-50: #F0F9FF;
+  --info-100: #E0F2FE;
+  --info-500: #0EA5E9;
+  --info-600: #0284C7;
+
+  /* Standard Category Colors */
+  --cat-food: #F97316;
+  --cat-transport: #3B82F6;
+  --cat-shopping: #A855F7;
+  --cat-bills: #EF4444;
+  --cat-health: #10B981;
+  --cat-entertainment: #EC4899;
+  --cat-education: #14B8A6;
+  --cat-travel: #0EA5E9;
+  --cat-other: #64748B;
+
+  /* Light Theme Neutrals */
+  --bg-page: #F6F8FC;
   --bg-card: #FFFFFF;
   --bg-card-hover: #F8FAFC;
-  --bg-surface: #F1F5F9;
+  --bg-surface: #EEF2F6;
   --bg-input: #FFFFFF;
   --bg-sidebar: #0F172A;
   --sidebar-text: #F8FAFC;
   --sidebar-text-muted: #94A3B8;
   --sidebar-hover: rgba(255, 255, 255, 0.08);
-  --sidebar-active: #6366F1;
+  --sidebar-active-bg: rgba(99, 102, 241, 0.15);
+  --sidebar-active-border: #6366F1;
 
   --text-main: #0F172A;
   --text-muted: #64748B;
   --text-subtle: #94A3B8;
   --text-white: #FFFFFF;
 
-  --border-light: #E2E8F0;
+  --border-light: #E5E9F2;
   --border-subtle: #CBD5E1;
   --border-focus: #6366F1;
+  --focus-ring: 0 0 0 3px rgba(99, 102, 241, 0.25);
 
-  /* Shadows */
+  /* Elevation Shadows */
   --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
   --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
   --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
   --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
 
-  /* Radii */
-  --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --radius-full: 9999px;
-
-  /* Typography */
+  /* Typography Scale */
   --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Transitions */
-  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --font-xs: 0.75rem;    /* 12px */
+  --font-sm: 0.8125rem;  /* 13px */
+  --font-base: 0.875rem; /* 14px */
+  --font-md: 1rem;       /* 16px */
+  --font-lg: 1.25rem;    /* 20px */
+  --font-xl: 1.5rem;     /* 24px */
+  --font-2xl: 1.75rem;   /* 28px */
+  --font-3xl: 2rem;      /* 32px */
+
+  /* Timing */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
 }
 
-/* Dark Theme */
+/* Dark Theme Overrides */
 [data-theme="dark"] {
+  color-scheme: dark;
+
   --bg-page: #0B1020;
   --bg-card: #121A2E;
   --bg-card-hover: #162038;
-  --bg-surface: #1A243D;
+  --bg-surface: #18223C;
   --bg-input: #162038;
   --bg-sidebar: #070B16;
   --sidebar-hover: rgba(255, 255, 255, 0.06);
+  --sidebar-active-bg: rgba(99, 102, 241, 0.2);
+  --sidebar-active-border: #818CF8;
 
   --text-main: #F8FAFC;
   --text-muted: #94A3B8;
   --text-subtle: #64748B;
 
-  --border-light: #1E293B;
-  --border-subtle: #334155;
+  --border-light: #1F2A44;
+  --border-subtle: #2D3A58;
+  --border-focus: #818CF8;
+  --focus-ring: 0 0 0 3px rgba(129, 140, 248, 0.3);
 
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.55);
 
   --success-50: #064E3B;
   --warning-50: #451A03;
   --danger-50: #4C0519;
-  --info-50: #1E3A8A;
+  --info-50: #0C4A6E;
 }

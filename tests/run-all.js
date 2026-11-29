@@ -11,6 +11,8 @@ const tests = [
   'date-utils.test.js',
   'backup.test.js',
   'dom-verification.test.js',
+  'store-events.test.js',
+  'csv-import.test.js',
   'full-flow.test.js'
 ];
 

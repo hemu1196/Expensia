@@ -196,9 +196,90 @@
     }
   }
 
+  /**
+   * Render Budget vs Actual Bar Chart
+   */
+  function renderBarChart(canvas, labels, datasets, options = {}) {
+    if (!canvas) return;
+    const { ctx, width, height } = setupCanvas(canvas);
+    ctx.clearRect(0, 0, width, height);
+
+    if (!labels || labels.length === 0 || !datasets || datasets.length === 0) {
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '13px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(options.emptyMessage || 'No budget comparisons available', width / 2, height / 2);
+      return;
+    }
+
+    const pad = { top: 25, right: 20, bottom: 35, left: 55 };
+    const chartW = width - pad.left - pad.right;
+    const chartH = height - pad.top - pad.bottom;
+
+    let maxVal = 100;
+    datasets.forEach((ds) => {
+      ds.data.forEach((v) => { if (v > maxVal) maxVal = v; });
+    });
+
+    const stepCount = 4;
+    const stepVal = Math.ceil(maxVal / stepCount / 100) * 100 || 100;
+    const chartMax = stepVal * stepCount;
+
+    // Y Grid lines
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = options.isDark ? '#1E293B' : '#E2E8F0';
+    ctx.fillStyle = options.isDark ? '#64748B' : '#94A3B8';
+    ctx.font = '11px system-ui, sans-serif';
+    ctx.textAlign = 'right';
+
+    for (let i = 0; i <= stepCount; i++) {
+      const yVal = chartMax - (i * stepVal);
+      const yPos = pad.top + (i / stepCount) * chartH;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, yPos);
+      ctx.lineTo(width - pad.right, yPos);
+      ctx.stroke();
+
+      const labelStr = yVal >= 100000 ? `₹${(yVal / 100000).toFixed(1)}L` : (yVal >= 1000 ? `₹${(yVal / 1000).toFixed(0)}k` : `₹${yVal}`);
+      ctx.fillText(labelStr, pad.left - 8, yPos + 4);
+    }
+
+    // Bars
+    const groupCount = labels.length;
+    const groupW = chartW / groupCount;
+    const dsCount = datasets.length;
+    const barW = Math.min(22, (groupW * 0.7) / dsCount);
+    const innerPad = 4;
+
+    labels.forEach((label, gIdx) => {
+      const groupCenterX = pad.left + (gIdx * groupW) + (groupW / 2);
+      const startX = groupCenterX - ((dsCount * barW + (dsCount - 1) * innerPad) / 2);
+
+      datasets.forEach((ds, dsIdx) => {
+        const val = ds.data[gIdx] || 0;
+        const bH = (val / chartMax) * chartH;
+        const xPos = startX + dsIdx * (barW + innerPad);
+        const yPos = pad.top + chartH - bH;
+
+        ctx.fillStyle = ds.color || '#6366F1';
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(xPos, yPos, barW, Math.max(2, bH), [4, 4, 0, 0]) : ctx.rect(xPos, yPos, barW, Math.max(2, bH));
+        ctx.fill();
+      });
+
+      // Group X Label
+      ctx.textAlign = 'center';
+      ctx.fillStyle = options.isDark ? '#94A3B8' : '#64748B';
+      ctx.font = '11px system-ui, sans-serif';
+      const cleanLbl = label.length > 9 ? label.substr(0, 8) + '…' : label;
+      ctx.fillText(cleanLbl, groupCenterX, height - pad.bottom + 18);
+    });
+  }
+
   const charts = {
     renderTrendChart,
-    renderDonutChart
+    renderDonutChart,
+    renderBarChart
   };
 
   E.charts = charts;

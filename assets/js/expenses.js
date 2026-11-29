@@ -36,7 +36,7 @@
   function getCategoryById(catId) {
     const cat = cachedCategories.find((c) => c.id === catId);
     if (cat) return cat;
-    return { id: catId || 'cat_other', name: 'Other', icon: '📌', color: '#94A3B8' };
+    return { id: catId || 'cat_other', name: 'Other', iconName: 'other', color: '#64748B' };
   }
 
   async function getAllExpenses() {

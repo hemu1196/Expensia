@@ -1,6 +1,7 @@
 /**
  * EXPENSIA - App Shell Layout
- * Fixed sidebar, sticky topbar, max-width 1280px content area
+ * Fixed sidebar, sticky topbar, max-width 1280px content area,
+ * consistent page header system.
  */
 
 .app-container {
@@ -9,9 +10,9 @@
   width: 100%;
 }
 
-/* Sidebar */
+/* Sidebar (Fixed 260px) */
 .app-sidebar {
-  width: 256px;
+  width: 260px;
   background-color: var(--bg-sidebar);
   color: var(--sidebar-text);
   display: flex;
@@ -24,14 +25,16 @@
   z-index: 50;
   border-right: 1px solid rgba(255, 255, 255, 0.06);
   transition: width var(--transition-normal), transform var(--transition-normal);
+  overflow-y: auto;
 }
 
 .sidebar-header {
-  padding: 1.5rem 1.4rem;
+  padding: 1.4rem 1.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
 }
 
 .brand-badge {
@@ -39,6 +42,7 @@
   align-items: center;
   gap: 0.85rem;
   user-select: none;
+  min-width: 0;
 }
 
 .brand-logo-icon {
@@ -57,29 +61,33 @@
 .brand-text-wrap {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .brand-title {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: #FFFFFF;
   line-height: 1.1;
+  white-space: nowrap;
 }
 
 .brand-tagline {
-  font-size: 0.65rem;
-  letter-spacing: 0.06em;
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
   color: var(--primary-200);
   text-transform: uppercase;
   font-weight: 600;
   margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sidebar-menu {
   flex: 1;
   padding: 1rem 0.75rem;
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -94,6 +102,7 @@
   padding: 0.75rem 0.75rem 0.35rem;
 }
 
+/* Nav Item (Soft Tinted Background + Left Accent Bar, No Double Outline) */
 .nav-link {
   display: flex;
   align-items: center;
@@ -106,7 +115,7 @@
   transition: all var(--transition-fast);
   cursor: pointer;
   user-select: none;
-  border: 1px solid transparent;
+  border-left: 3px solid transparent;
 }
 
 .nav-link:hover {
@@ -116,9 +125,11 @@
 
 .nav-link.active {
   color: #FFFFFF;
-  background: var(--brand-gradient);
+  background-color: var(--sidebar-active-bg);
+  border-left-color: var(--sidebar-active-border);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   font-weight: 600;
-  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+  box-shadow: none;
 }
 
 .nav-icon {
@@ -136,6 +147,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  flex-shrink: 0;
 }
 
 .profile-avatar {
@@ -175,7 +187,7 @@
 /* Main Content Area */
 .app-main {
   flex: 1;
-  margin-left: 256px;
+  margin-left: 260px;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -187,7 +199,7 @@
   height: 64px;
   background-color: var(--bg-card);
   border-bottom: 1px solid var(--border-light);
-  padding: 0 2rem;
+  padding: 0 var(--space-6);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -218,7 +230,7 @@
 }
 
 .topbar-title {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--text-main);
   letter-spacing: -0.015em;
@@ -260,10 +272,46 @@
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
 }
 
+/* Consistent Page Header Pattern */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.page-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.page-heading {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.page-subheading {
+  font-size: var(--font-base);
+  color: var(--text-muted);
+}
+
+.page-header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
 /* Page Content View */
 .app-content {
   flex: 1;
-  padding: 2rem;
+  padding: var(--space-6);
   max-width: 1280px;
   width: 100%;
   margin: 0 auto;
@@ -280,7 +328,7 @@
 
 /* Footer */
 .app-footer {
-  padding: 1.5rem 2rem;
+  padding: 1.25rem 2rem;
   border-top: 1px solid var(--border-light);
   background: var(--bg-card);
   text-align: center;

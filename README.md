@@ -14,7 +14,45 @@ Expensia runs flawlessly:
 
 ---
 
-## 🚀 Key Modules & Capabilities
+## ⚡ Real-Time Architecture & Core Innovations
+
+### 1. Centralized Reactive Store (`Expensia.store`)
+- In-memory single source of truth for expenses, invoices, budgets, categories, settings, and UI states.
+- Optimistic UI updates with instant re-render across all views.
+- Automatic background persistence to IndexedDB (`expensia_db`) with safe LocalStorage fallback.
+
+### 2. Event-Driven Pub/Sub Bus (`Expensia.bus`)
+- Decoupled event system emitting granular events (`expenses:changed`, `budgets:changed`, `invoices:changed`, `settings:changed`, `theme:changed`, `day:changed`).
+- Components re-render only the affected sub-trees rather than blocking full page reloads.
+
+### 3. Cross-Tab Real-Time Synchronization
+- Uses `BroadcastChannel` with an automatic `localStorage` storage-event fallback.
+- Edits made in one browser tab update open tabs in real-time without refreshing. Works seamlessly across `http:`, `https:`, and `file://`.
+
+### 4. Live Customer Invoice Two-Pane Studio
+- Real-time side-by-side editing: edit form on the left, live A4 document sheet on the right updating with every keystroke.
+- Instant subtotal, GST tax, discount, shipping, total, balance due, and Indian Words conversion (`Lakh`, `Crore`, `Rupees and Paise Only`).
+- Printable A4 output optimized for browser PDF export.
+
+### 5. CSV Import & Bulk Data Engine
+- Drag-and-drop CSV import modal with automatic header detection and live table preview.
+- Supports flexible column headers (e.g. `cost`, `val`, `mode`, `txn_date`), comma escaping, and currency parsing into integer paise.
+
+### 6. Interactive 6-Second Undo Deletion
+- Accidental deletion prevention: deleting a single expense or performing a bulk deletion displays a 6-second interactive toast with an **Undo** button that restores records seamlessly.
+
+### 7. First-Run Personalized Onboarding
+- When launched with empty data, presents a clean modal onboarding flow: business/personal name, currency default, monthly budget limit, and invoice prefix.
+- Zero fake dummy numbers or lorem ipsum in production; clean, actionable empty states with quick action triggers.
+
+### 8. Live Date & Overdue Invoice Watcher
+- Dynamic greeting based on live hour ("Good morning / afternoon / evening, [Name]").
+- Live date watcher triggers on window focus and at midnight rollover.
+- Dynamic overdue invoice computation (`dueDate < today && status !== 'paid' && status !== 'cancelled'`) with an animated indicator badge on the navigation bar.
+
+---
+
+## 🚀 Application Modules
 
 ### 1. Financial Overview Dashboard
 - **Real-Time Summary Metrics**: Total expenses this month, transaction count, daily average spending, remaining budget, and highest spending category.
@@ -61,7 +99,7 @@ Expensia runs flawlessly:
 - Daily expense totals, transaction counts, and one-click day drilldown dialog.
 
 ### 7. Activity Audit Trail (History)
-- Timestamped activity log recording all creation, edit, and deletion actions.
+- Timestamped activity log recording all creation, edit, deletion, and CSV import actions.
 
 ### 8. Reports & Data Export
 - **CSV Data Export**: Standard CSV format for raw expense and invoice records.
@@ -72,7 +110,7 @@ Expensia runs flawlessly:
 - General preferences (display name, theme, calendar first day).
 - Business billing profile & invoice defaults (GSTIN, default terms, payment notes).
 - Custom category creator with color and icon selection.
-- Clear demo data or reset all local application data.
+- Reset all local application data safely with confirmation.
 
 ---
 
@@ -118,16 +156,17 @@ Expensia runs flawlessly:
 │   │   ├── components.css       # Cards, buttons, slide-over drawer, modals, badges, toasts
 │   │   ├── dashboard.css        # Metric cards, chart wraps, budget meter, recent list
 │   │   ├── expenses.css         # Filter toolbar, data table, bulk action bar, empty states
-│   │   ├── invoices.css         # Subtabs, line items, A4 document sheet & @media print rules
+│   │   ├── invoices.css         # Subtabs, line items, two-pane editor & A4 @media print rules
 │   │   ├── analytics.css        # Hero insights, top-5 list, category share bars
 │   │   └── responsive.css       # Mobile drawer, tablet icon bar, responsive breakpoints
 │   ├── js/
-│   │   ├── utils.js             # Paise math, Indian numbering, Amount to Words, dates, toast
+│   │   ├── utils.js             # Paise math, Indian numbering, Amount to Words, dates, toast, SVG library
 │   │   ├── database.js          # IndexedDB manager with transparent LocalStorage fallback
 │   │   ├── storage.js           # Lightweight preferences, theme, and sequence storage
 │   │   ├── migration.js         # Safe migration from legacy exp_inv_v2 with backup
 │   │   ├── validation.js        # Schema validation, file attachment size/MIME guards
-│   │   ├── expenses.js          # Expense CRUD, search/filtering, bulk actions, demo data
+│   │   ├── store.js             # Reactive in-memory store, Event Bus, memoized selectors, undo stack
+│   │   ├── expenses.js          # Expense CRUD, search/filtering, bulk actions
 │   │   ├── budgets.js           # Budget planner calculations, 80%/100% threshold detection
 │   │   ├── invoices.js          # Customer invoice generator, payment ledger, monthly statements
 │   │   ├── charts.js            # Dependency-free native Canvas charts (high-DPI retina ready)
@@ -136,7 +175,7 @@ Expensia runs flawlessly:
 │   │   ├── reports.js           # CSV export and genuine Excel (.xls) SpreadsheetML export
 │   │   ├── backup.js            # Full JSON backup export and restore with duplicate resolution
 │   │   ├── settings.js          # Theme toggle, category editor, data reset controllers
-│   │   └── app.js               # Central router, event delegation, drawer & modal controller
+│   │   └── app.js               # Central router, live two-pane invoice, CSV import, onboarding, drawer & modal controller
 │   └── images/
 │       ├── icon-192.png         # PWA icon 192x192
 │       └── icon-512.png         # PWA icon 512x512
@@ -146,6 +185,8 @@ Expensia runs flawlessly:
     ├── date-utils.test.js       # Leap years, month days, date formatting, invoice numbering
     ├── backup.test.js           # JSON schema validation and malformed backup rejection
     ├── dom-verification.test.js # Asserts 100% matching of IDs, scripts, CSS, and zero inline handlers
+    ├── store-events.test.js     # Store mutations, undo stack, pub/sub bus, and memoized selectors
+    ├── csv-import.test.js       # CSV header mapping, paise parsing, and error reporting
     └── full-flow.test.js        # End-to-end integration and business logic verification
 ```
 
@@ -153,7 +194,7 @@ Expensia runs flawlessly:
 
 ## 🧪 Running Automated Tests
 
-Run all unit and integration tests with plain `node` (no dependencies required):
+Run all 7 unit, store, integration, and DOM verification suites with plain `node` (no dependencies required):
 
 ```bash
 node tests/run-all.js
@@ -165,6 +206,8 @@ node tests/calculations.test.js
 node tests/date-utils.test.js
 node tests/backup.test.js
 node tests/dom-verification.test.js
+node tests/store-events.test.js
+node tests/csv-import.test.js
 node tests/full-flow.test.js
 ```
 

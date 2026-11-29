@@ -27,6 +27,38 @@
   color: #FFFFFF;
 }
 
+/* Two-Pane Interactive Invoice Editor */
+.invoice-two-pane-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  align-items: flex-start;
+}
+
+.invoice-editor-pane {
+  display: flex;
+  flex-direction: column;
+}
+
+.invoice-live-preview-pane {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  position: sticky;
+  top: 80px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+.invoice-live-preview-pane .a4-sheet {
+  max-width: 100%;
+  margin: 0;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  font-size: 12px;
+}
+
 /* Dynamic Line Items Table in Editor */
 .line-items-grid-table {
   width: 100%;

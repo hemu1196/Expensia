@@ -23,6 +23,7 @@ const ASSETS_TO_CACHE = [
   './assets/js/storage.js',
   './assets/js/migration.js',
   './assets/js/validation.js',
+  './assets/js/store.js',
   './assets/js/expenses.js',
   './assets/js/budgets.js',
   './assets/js/invoices.js',
